@@ -101,7 +101,8 @@ encuentra cómo está hecho, cómo se prueba, cómo se publica y qué zonas
 son delicadas.
 
 Al terminar te cuenta en palabras sencillas qué encontró y qué preparó.
-Si estás de acuerdo, respóndele **"acéptalo"**.
+Si estás de acuerdo, respóndele **"acéptalo"**. Claude lo guarda en tu
+proyecto. No tienes que presionar nada en GitHub.
 
 Durante esa preparación Claude no cambia tu producto ni toca tus datos.
 Solo agrega documentos de organización y los comandos de abajo.
