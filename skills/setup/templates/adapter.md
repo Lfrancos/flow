@@ -5,9 +5,6 @@ repository. Edit any line by hand; the workflow skills read this section
 first and follow it over their own defaults. A line marked (assumed) was
 not found in the code: check it. -->
 
-- **Level:** basic. The owner merges every PR. (The autonomous level,
-  where the agent merges and runs the queue alone, needs the items under
-  "Autonomous level readiness" below.)
 - **Talking to the owner:** plain, everyday language in every chat
   message, in the owner's language. No jargon, file paths or commands
   unless they ask for the technical detail. Explain what something is
@@ -46,15 +43,34 @@ not found in the code: check it. -->
 - **Decision log:** `docs/decisions/DECISIONS.md`, append-only, one entry
   per durable decision.
 - **Review triage log:** `REVIEW_TRIAGE_LOG.md`.
-- **Merge rule:** the owner merges. The agent marks a PR ready when tests,
-  verify and review all pass, and never merges.
+- **Merging:** Claude merges. Three things stop a merge and nothing
+  else: a red gate (tests, verify, review, CI), which Claude fixes
+  without asking; something only the owner can do or see that is still
+  open (a key to add, an unanswered question, a "Before it goes live"
+  check the plan names); and no go-ahead yet. The go-ahead is the plan's
+  `**Merge:**` line, set in the interview, or the owner saying "merge"
+  in the chat.
+- **What a merge does here:** <for example "merging into `main` puts the
+  change live for every user within minutes", or "nothing is deployed
+  automatically">.
+- **Production check:** <how to tell the live site is healthy after a
+  merge: the deployment to watch and a URL that must answer; or "none">.
+- **Questions to the owner:** only where the answer changes something
+  and the owner can judge it: what users see, a business rule, money,
+  risk to real data, a sensitive area, a look before something goes
+  live. Never a technical choice. Each one says in plain words what is
+  being decided, what could go wrong, and what Claude recommends.
 
-### Fragile areas
+### Sensitive areas
 
-Build here only with a dated Decision in the plan, in the owner's words,
-that approves it.
+Places where a mistake costs money, locks people out or loses data. The
+interview asks about them once, in plain words, before anything is
+built: what will be touched, what could go wrong, whether Claude may
+build it, and whether Claude may merge it alone or the owner looks
+first. The answer is a dated Decision in the plan. Nothing here is built
+without that Decision, and nobody is asked a second time at the merge.
 
-<one line per area found, with its paths and why it is fragile: for example
+<one line per area found, with its paths and why it is sensitive: for example
 authentication, payments, email sending, webhooks, the database schema,
 scheduled jobs, secrets>
 
@@ -68,6 +84,7 @@ A plan's own interview can add to these lists, never remove a stop.
   structure and seams, which fix after a failed verify.
 - The phase list. The owner can change it afterwards.
 - Branch names, commit messages, one commit per phase.
+- Merging a piece once its gates pass and its go-ahead exists.
 - The triage class of each review finding.
 - Missing test data in the test environment, added through a seed script
   or through the app as a test account.
@@ -84,9 +101,13 @@ A plan's own interview can add to these lists, never remove a stop.
 - Anything that deletes or rewrites data, in any database.
 - A new dependency the plan did not name (asked once per plan).
 - Closing a piece with a BLOCKED criterion: needs the owner's written yes.
-- Building in a fragile area without the owner's dated approval in the plan.
+- Building in a sensitive area without the owner's dated approval in the plan.
+- A "Before it goes live" check the plan names: the owner looks, then
+  Claude merges.
 
-### Autonomous level readiness
+### Ready for /drive
+
+What Claude needs to do the whole job alone with `/drive`.
 
 <filled by /flow:setup: one line per item, "ready" with where it was found,
 or "missing" with what to do>
@@ -95,4 +116,3 @@ or "missing" with what to do>
 - A way for the agent to log in without real credentials (test accounts):
 - A safe place to run the app (a local test server or preview deployments):
 - CI that runs tests, lint and build on every PR:
-- A written merge rule naming what the agent may merge alone:

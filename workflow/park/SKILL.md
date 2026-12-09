@@ -35,13 +35,13 @@ plan's own lists.
   recommendation. Never act on your own recommendation for a product
   question.
 - **Owner step**: something only the owner can do, from the standing
-  "stops" list (a credential, an action in an external service account,
+  "stops" list (a key or credential, an action in an external service account,
   his written yes to close with a BLOCKED criterion, his approval
-  upfront to build a fragile area). Park it the same way.
+  upfront to build a sensitive area). Park it the same way.
 
-A PR that is finished and waits only for the owner's merge is not
-parked. Ship leaves it ready and `/resume` lists it under PRs
-waiting.
+A PR that is finished and waits only for the owner's go-ahead or his
+look before it goes live is not parked. Ship leaves it ready, and
+`/resume` lists it under PRs waiting with what he needs to do.
 
 ## 1. Write it in the plan
 

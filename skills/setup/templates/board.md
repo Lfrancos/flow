@@ -71,7 +71,7 @@ Decided against for now, with the reason and the date.
 ## Plan template
 
 Version 2. The `align` skill writes plans in this shape from an interview
-with the owner; later steps (slice, build, verify, review, ship) read it
+with the owner; later steps (slice, build, verify, review, ship, drive) read it
 instead of asking again. Every section is required. Write "None" when a
 section is empty, never delete it. Sections marked *(slice)* are filled by
 the slice step, after the interview.
@@ -94,6 +94,9 @@ What exists today, with file paths, and the gap. Facts found in the code, not as
 **Non-Goals**
 - … (what looks related but is out, with a one-line reason)
 
+## The picture
+What the owner has in mind, when the piece is something people see: the images he gave or approved (a screenshot he drew on, a sketch, a reference, a mockup Claude drew and he confirmed), each as a link to a file in `docs/plans/assets/<slug>/` with one line saying what it shows. "None: nothing visible changes" when that is true.
+
 ## Decisions (YYYY-MM-DD, <owner>)
 1. **<decision>.** <the answer, the owner's words in quotes when exact>. Why: <the reason>. (A decision added after the interview starts with its date.)
 
@@ -104,7 +107,7 @@ Adds to the standing lists in `AGENTS.md` §Workflow Adapter; never removes a st
 
 **Stops (the piece parks for the owner):** …
 
-**Merge:** The PR waits for the owner.
+**Merge:** Claude merges when every check passes. | Claude merges after the owner has looked at <what>, because <why Claude cannot check it for him>.
 
 ## Acceptance criteria
 Observable from outside by someone who did not build it, and each one fails today.
@@ -122,7 +125,9 @@ Demo: <what can be shown when it is done>.
 - Satisfies AC-n.
 
 ## Owner checks
-What the owner looks at after merge, and how. Short.
+**Before it goes live (stops the merge):** None. | <what the owner must see or do himself first, in plain words, and why Claude cannot do it for him: a key only he has, a real payment, a look only he can judge>.
+
+**After it is live:** what the owner tries, and how. Short.
 
 ## Open questions
 None at alignment. A question found later parks the piece: the `park` skill writes it here, dated, with the recommendation and what each answer leads to.

@@ -11,7 +11,7 @@ every finding is decided once, written down, and never argued again.
 
 ## 0. Read
 
-1. `AGENTS.md`: the adapter's review triage log, the fragile areas, the
+1. `AGENTS.md`: the adapter's review triage log, the sensitive areas, the
    critical rules.
 2. The plan: decisions, "decides alone / stops", the phase's criteria and
    test seams.

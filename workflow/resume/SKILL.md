@@ -101,9 +101,18 @@ question and act on it.
 
 **Continue or another plan.** Start that plan's next step through the flow
 skill for that step (`align`, `slice`, `build`, `verify`, `review-loop`,
-`ship`). State which step and phase you are starting. When the piece
+`ship`), or hand the whole plan to `drive` when the owner wants Claude
+to carry it to the end. State which step and phase you are starting. When the piece
 already has a branch, continue on it; never start the step again from the
 base.
+
+**The owner says "merge" (in any words) about a PR that is waiting.**
+Run the `ship` skill on it from its gate check. Claude merges when the
+gates pass and nothing of the owner's is still open; if something is,
+say what in plain words.
+
+**The owner says "do it all" or "take it from here".** Run the `drive`
+skill.
 
 **The owner says he tried a "To try" entry.** Remove the entry from the
 board and add a dated "checked by <owner>" line, with what he reported,
@@ -114,7 +123,7 @@ treat it as below.
 path you chose:
 
 - **Needs a plan:** anything with a decision only the owner can make,
-  user-visible behaviour, more than one session, or a fragile area. Run the
+  user-visible behaviour, more than one session, or a sensitive area. Run the
   `align` skill on it. After the plan is written, go to *Reorganize*.
 - **Small, no plan:** a bug with an obvious fix, a typo, one session of
   mechanical work. Add it to the board's loose ends with today's date,

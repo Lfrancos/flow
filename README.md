@@ -2,12 +2,65 @@
 
 Una forma ordenada de construir tu producto con Claude.
 
-Primero le cuentas a Claude qué quieres y él lo deja por escrito. Después
-lo construye por partes pequeñas, y cada parte queda probada antes de
-pasar a la siguiente. Todo queda guardado en tu proyecto, así que mañana
-Claude sabe dónde quedó hoy sin que tengas que explicarle de nuevo.
+Tú decides qué quieres. Claude lo escribe, lo construye, lo prueba, te
+muestra que funciona y lo publica. Todo queda guardado en tu proyecto,
+así que mañana Claude sabe dónde quedó hoy sin que le expliques de nuevo.
 
 No necesitas saber programar para usarlo.
+
+## La idea en un minuto
+
+1. **Una entrevista.** Le cuentas tu idea a Claude. Él te hace preguntas,
+   una a la vez, hasta que los dos tienen claro qué se va a construir.
+   Si tienes una imagen en la cabeza, se la muestras. Puedes dibujar
+   encima de una foto de tu aplicación, pegar un boceto hecho a mano, o
+   pedirle a Claude que la dibuje y corregirlo hasta que sea esa.
+2. **Un plan escrito.** Claude deja por escrito lo que acordaron: qué se
+   construye, qué queda por fuera, y cómo se va a comprobar que funciona.
+3. **Claude construye, por partes.** Cada parte se prueba en tu
+   aplicación antes de pasar a la siguiente.
+4. **Claude te muestra que funciona.** Con fotos del antes y el después,
+   y una explicación corta de qué revisó.
+5. **Claude lo publica.** No te pide permiso para cosas técnicas que no
+   tienes por qué entender. Revisar que el código esté bien es trabajo de
+   él.
+
+## Cuándo te pregunta Claude y cuándo no
+
+Claude solo te detiene cuando tu respuesta cambia algo.
+
+**Te pregunta:**
+
+- Qué deben ver o poder hacer tus usuarios.
+- Reglas de tu negocio, dinero, y riesgos para los datos reales.
+- Si va a tocar una zona delicada, como los pagos o el inicio de sesión.
+  Te lo pregunta una sola vez, durante la entrevista, y te explica qué
+  podría salir mal.
+
+**No te pregunta:**
+
+- Cómo construirlo, qué herramienta usar o cómo organizar el código. Lo
+  decide él y deja anotada la razón.
+- Si puede publicar un cambio normal que ya pasó todas las revisiones.
+
+## Qué puede frenar una publicación
+
+Solo tres cosas:
+
+1. **Una revisión falló.** Eso lo arregla Claude. No te lo pasa a ti.
+2. **Falta algo que solo tú puedes hacer o ver.** Por ejemplo, una clave
+   que solo tú tienes, un pago real que hay que probar, o un diseño que
+   solo tú puedes juzgar. Claude te dice qué es, por qué no puede hacerlo
+   él y qué tienes que hacer exactamente.
+3. **Todavía no hay luz verde.** La luz verde queda acordada en la
+   entrevista. También puedes darla en cualquier momento escribiendo
+   "publícalo" o "merge".
+
+Si escribes "publícalo" y todo está en orden, Claude lo publica. Si falta
+algo de los puntos 1 o 2, te explica qué falta en una o dos frases.
+
+Después de publicar, Claude revisa que tu aplicación siga funcionando. Si
+algo se rompió, lo devuelve a como estaba y te avisa.
 
 ## Qué necesitas
 
@@ -44,41 +97,68 @@ En un chat nuevo escribe:
 ```
 
 Claude lee tu proyecto completo. No te hace un cuestionario. Él solo
-encuentra cómo está hecho, cómo se prueba y qué partes son delicadas, por
-ejemplo los pagos o el inicio de sesión.
+encuentra cómo está hecho, cómo se prueba, cómo se publica y qué zonas
+son delicadas.
 
 Al terminar te cuenta en palabras sencillas qué encontró y qué preparó.
-Si estás de acuerdo, respóndele **"acéptalo"**. Te deja un botón de
-"Merge" en GitHub. Lo presionas y queda listo.
+Si estás de acuerdo, respóndele **"acéptalo"**.
 
 Durante esa preparación Claude no cambia tu producto ni toca tus datos.
-Solo agrega documentos de organización.
+Solo agrega documentos de organización y los comandos de abajo.
 
-## Usarlo todos los días
+## Los comandos
 
-Empieza cada chat escribiendo `/resume`. Claude te dice dónde quedó todo
-y qué recomienda hacer. Termina cada chat con `/wrap`, para que guarde lo
-que hizo.
+Empieza cada chat con `/resume`. Claude te dice dónde quedó todo y qué
+recomienda hacer.
 
-Entre esos dos, un chat hace un solo paso:
+Hay dos formas de trabajar.
+
+### Dejar que Claude haga todo: `/drive`
+
+Después de la entrevista escribes `/drive` y Claude se encarga del resto.
+Divide el plan, construye cada parte, la prueba, la revisa y la publica,
+una tras otra, sin que estés presente.
+
+Solo se detiene si necesita algo tuyo, y en ese caso te manda un aviso
+con la pregunta y su recomendación. Cuando termina te cuenta qué quedó
+publicado y cómo probarlo.
+
+### Ir paso a paso
+
+Un chat hace un solo paso y termina con `/wrap`.
 
 | Escribes | Claude hace esto |
 |----------|------------------|
-| `/align` | Te hace preguntas sobre tu idea, una a la vez, y escribe el plan |
+| `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay y escribe el plan |
 | `/slice` | Divide el plan en partes pequeñas |
-| `/build` | Construye una parte |
-| `/verify` | La prueba en tu aplicación y guarda la evidencia |
+| `/build` | Construye una parte y toma la foto del "antes" |
+| `/verify` | La prueba en tu aplicación y toma la foto del "después" |
 | `/review-loop` | Revisa su propio trabajo y corrige los errores |
-| `/ship` | Confirma que todo pasó y te la deja lista para aprobar |
+| `/ship` | Confirma que todo pasó, te muestra el antes y el después, y lo publica |
+| `/wrap` | Guarda lo que hizo en el chat |
 
 No tienes que memorizar el orden. `/resume` siempre te dice cuál sigue.
 
-Si Claude encuentra algo que solo tú puedes decidir, por ejemplo qué debe
-ver un cliente, no adivina. Anota la pregunta con su recomendación y te
-la muestra la próxima vez que escribas `/resume`.
+### Cuando Claude necesita algo tuyo
 
-Tú apruebas cada cambio con el botón "Merge" de GitHub. Claude nunca lo
-aprueba por ti.
+Si en medio del trabajo aparece una pregunta que solo tú puedes
+responder, Claude no adivina. La anota con su recomendación y sigue con
+otra cosa. Te la muestra la próxima vez que escribas `/resume`.
+
+## Qué necesita `/drive` para funcionar bien
+
+Para probar sin riesgo, Claude necesita tres cosas en tu proyecto:
+
+- Una copia de prueba de tus datos, para no tocar los datos reales de
+  tus clientes.
+- Un usuario de prueba, para entrar a tu aplicación sin usar tu
+  contraseña.
+- Un lugar seguro donde abrir la aplicación.
+
+`/flow:setup` revisa cuáles ya tienes. Las que falten quedan anotadas
+como un plan en tu lista de pendientes, y Claude te ayuda a montarlas.
+Mientras falten, Claude construye igual, pero se detiene antes de
+publicar lo que no pudo probar.
 
 ## Usarlo desde la nube
 
@@ -89,29 +169,7 @@ computador de cualquier persona de tu equipo.
 
 1. Entra a claude.ai/code.
 2. Elige tu proyecto.
-3. Escribe `/resume`.
-
-La única condición es haber presionado "Merge" después de `/flow:setup`.
-
-## Que Claude trabaje solo
-
-El siguiente nivel es que Claude tome la lista de pendientes, construya,
-pruebe y apruebe los cambios sin que estés presente. Para eso tu proyecto
-necesita cuatro cosas:
-
-- Una copia de prueba de tus datos, para que Claude pruebe sin tocar los
-  datos reales de tus clientes.
-- Un usuario de prueba, para que Claude entre a tu aplicación sin usar
-  tu contraseña.
-- Un lugar seguro donde abrir la aplicación para probarla.
-- Revisiones automáticas que corren cada vez que algo cambia.
-
-`/flow:setup` revisa cuáles ya tienes. Las que falten quedan anotadas
-como un plan en tu lista de pendientes, y Claude te ayuda a montarlas con
-los mismos pasos de arriba.
-
-El comando que hace trabajar a Claude solo todavía no está incluido.
-Llega en la siguiente versión.
+3. Escribe `/resume` o `/drive`.
 
 ## Actualizar
 
@@ -131,5 +189,12 @@ cambiaste a mano.
   en la nube no cargan plugins de un marketplace.
 - Un skill propio del proyecto con el mismo nombre no se sobrescribe.
 - Las reglas del proyecto están en `AGENTS.md`, sección "Workflow
-  Adapter". Los skills la leen primero y la siguen.
+  Adapter": comandos, zonas delicadas, qué hace un merge y cómo se
+  comprueba que el sitio sigue sano. Los skills la leen primero.
+- Las revisiones que frenan un merge son los tests, `verify` en la
+  aplicación real, la revisión de código en dos ejes y el CI, todas
+  sobre el último commit. Claude hace squash merge con `gh`.
+- `/drive` corre cada paso en un subagente nuevo y maneja un plan por
+  chat. Esta versión la inicia una persona. No tiene protección contra
+  dos ejecuciones al mismo tiempo, así que no la programes en horario.
 - Requiere git 2.38 o más nuevo y Node 18 o más nuevo.

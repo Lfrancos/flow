@@ -1,27 +1,49 @@
 ---
 name: ship
-description: Close a built, verified and reviewed phase - check every gate on the head commit, write the "To try" steps for the owner, mark the PR ready and hand it to the owner to merge. After the merge, records it and moves the plan forward. Use when the user runs /ship, after the review loop ends clean, or when a plan's next step says "ship". At the basic level it never merges.
+description: Close a built, verified and reviewed phase and merge it - check every gate on the head commit, put together the before-and-after evidence, mark the PR ready, merge when nothing real stands in the way and the go-ahead exists (the plan grants it, or the owner says "merge"), then check that it went live. Use when the user runs /ship, says "merge", "merge it", "publish it" or "ship it", after the review loop ends clean, or when a plan's next step says "ship".
 ---
 
 # Ship
 
 The last step of the workflow: align → slice → build → verify → review →
-**ship**. It decides nothing new. It checks that every earlier step
-really passed on the commit about to merge, and leaves the owner a PR he
-can merge in a minute.
+**ship**. Claude merges. The owner is not asked to judge code he cannot
+judge: Claude checked it, and says so with evidence. The owner is asked
+only where his answer changes something.
+
+## What stops a merge, and what does not
+
+Three things, and nothing else:
+
+1. **A gate is red** (section 1). That is Claude's to fix, not the
+   owner's to approve. Send the piece back to the step that fixes it.
+2. **Something only the owner can do or see is still open** for this
+   piece: an owner step (a key to add, an action in an account), an
+   unanswered parked question, or a "Before it goes live" check the plan
+   names. Say in plain words what it is, why Claude cannot do it for
+   him, and exactly what he does. When he says it is done, go on.
+3. **No go-ahead yet.** The go-ahead is the plan's `**Merge:**` line
+   granting it, or the owner saying "merge" (in any words) in the chat.
+
+The owner saying "merge" always settles 3. It never settles 1 or 2:
+answer with what is still open in one or two plain sentences and what
+you are doing about it, never with a bare refusal. A sensitive area was
+already asked about in the plan's interview; do not ask again here.
 
 ## 0. Read
 
-1. `AGENTS.md`: the `## Workflow Adapter` (level, merge rule, commands,
-   board, evidence folder).
-2. The plan: the phase, its criteria, the `**Merge:**` line, the Phase
-   Log entries of build, verify and review for this phase.
+1. `AGENTS.md`: the `## Workflow Adapter` (merging, what a merge does
+   here, the production check, commands, board, evidence folder, how to
+   talk to the owner).
+2. The plan: the phase, its criteria, the `**Merge:**` line, "Before it
+   goes live", Open questions, and the Phase Log entries of build, verify
+   and review for this phase.
 3. The PR for the branch (`gh pr view`), its checks and its head commit.
 
 ## 1. Check the gates, on the head commit
 
-Each gate cites its evidence. A gate that is not met stops the step: say
-which, and what the next step is (build, verify or review again).
+Each gate cites its evidence. A red gate sends the piece back to the
+step that fixes it (build, verify or the review loop); in a chat, say so
+in one plain sentence and do it, without asking.
 
 - **Tests:** the full suite, run now on the head. Lint and typecheck as
   the adapter names them.
@@ -33,11 +55,23 @@ which, and what the next step is (build, verify or review again).
 - **Docs:** the adapter's docs check passes, and every line the diff made
   false in `AGENTS.md` or the living docs is fixed.
 - **CI:** every check on the PR's head commit has finished green. With
-  no CI in the repository, say so; the local runs above stand in.
-- **Nothing parked:** no unanswered parked question for this phase, and
-  no BLOCKED criterion without the owner's written yes in the plan.
+  no CI in the repository, the local runs above stand in; say so.
 
-## 2. Write what the owner needs
+## 2. Put the evidence together
+
+The owner should see that it works without reading code.
+
+- **Pictures:** for every criterion a person can see, the "before"
+  picture build saved and the "after" picture verify saved, side by
+  side, from the phase's evidence folder. If one is missing and a safe
+  place to run the app exists, take it now.
+- **What changed that cannot be photographed:** one plain sentence each
+  ("the monthly report now adds up hours past midnight correctly; I
+  checked it with three cases").
+- **What I checked:** tests run and passed (the count), each criterion
+  with its result, the review rounds and what they fixed. Short.
+
+## 3. Write it down and mark the PR ready
 
 In one commit on the branch (`docs(plans): <plan> phase N ready to ship`):
 
@@ -52,33 +86,63 @@ In one commit on the branch (`docs(plans): <plan> phase N ready to ship`):
   next: build Phase N+1".
 
 Push, then mark the PR ready (`gh pr ready`). Rewrite its description:
-what the user gets, the criteria with their verify results, the report
-path, the triage summary, and the "To try" steps.
+what the user gets, the before and after pictures (as image links to the
+files at the head commit), the criteria with their results, the report
+path, the triage summary, and the "To try" steps. Wait for CI on this
+commit.
 
-## 3. The merge
+## 4. Merge
 
-Follow the adapter's merge rule and the plan's `**Merge:**` line.
+Go through "What stops a merge" in order.
 
-- **The owner merges** (the basic level, and any piece in a fragile
-  area): do not merge. Final message: the PR link, the gates with their
-  evidence in one line each, the "To try" steps, and "Waiting on you:
-  merge PR #N". The piece is not parked; `/resume` lists it under
-  PRs waiting.
-- **The adapter and the plan both grant the agent the merge:** that is
-  the autonomous level. This version of the skill does not merge. Leave
-  the PR ready and say so.
+- **Something of the owner's is open:** do not merge. Tell him what, in
+  plain words, with the evidence of section 2, and end with the one
+  thing he does. Result: WAITING.
+- **The go-ahead exists** (the plan grants it, or he already said
+  "merge"): merge.
+- **No go-ahead, and the owner is in the chat:** show the evidence of
+  section 2 and ask one question in plain words, for example "Everything
+  passed and here is how it looks. Shall I publish it?", with what
+  publishing does here (the adapter's "what a merge does" line). On a
+  yes, merge.
+- **No go-ahead, and nobody is in the chat** (a drive run): leave the PR
+  ready. Result: WAITING.
 
-## 4. After the owner merges
+To merge: squash-merge the PR and delete its branch (`gh pr merge
+--squash --delete-branch`), with the PR title as the commit subject.
+Never merge with a red or pending check, never force anything, never
+push to the base branch directly.
 
-When a later chat (usually `/resume`) finds the PR merged, nothing
-more is owed for the phase: its log line and board row were written
-before the merge. If the PR was closed without merging, add a dated Phase
-Log line with the reason the owner gave, and set the status line and
-board row back to the step he names.
+## 5. After the merge
+
+- Where the adapter names a production check (a deployment to watch, a
+  URL that must answer): wait for the deployment of the merge commit and
+  run it. Passing: tell the owner in one plain sentence that it is live,
+  and give him the "To try" steps.
+- **It broke.** The deployment failed, or the check fails where it
+  passed before the merge. If the merge changed no data and no later
+  merge is on the base branch: open a PR that reverts the merge commit,
+  merge it when its checks pass, confirm the check passes again, and
+  tell the owner in plain words what happened and that the site is back
+  as it was. Add a dated Phase Log line and set the status line and
+  board row to `reverted; next: build`. If data changed or a later merge
+  is on the base, do not revert: tell the owner at once what is broken
+  and what you recommend. Result: REVERTED.
+- With no production check named, say that the change is merged and how
+  to try it.
+
+## Result line
+
+End the final message with `RESULT: MERGED | WAITING | BACK <step> |
+REVERTED`, the PR link and the commit, so a drive run can route on it.
 
 ## Rules
 
-- Never merge, never push to the base branch, never force-push.
 - A gate without evidence is not met. "It passed earlier" is not
   evidence for the head commit.
-- Never mark a PR ready with a red or missing gate to "let CI decide".
+- Never ask the owner to approve something he cannot judge. Decide it,
+  and write the reason in the Phase Log.
+- Never treat a question as a guardrail. A guardrail is a gate Claude
+  checks, or a thing only the owner can do or see.
+- One go-ahead covers one merge. A "merge" said for this PR does not
+  carry to the next.

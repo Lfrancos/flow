@@ -12,7 +12,7 @@ anything the plan answers.
 
 ## 0. Read, and only this
 
-1. `AGENTS.md`: the critical rules, the fragile areas and the
+1. `AGENTS.md`: the critical rules, the sensitive areas and the
    `## Workflow Adapter` (branches, commits, commands, test rules).
 2. The plan: decisions, "decides alone / stops", the acceptance criteria
    of this phase, the test seams, open questions.
@@ -30,7 +30,7 @@ done. State its name and criteria before starting.
   already marked *Parked* is not parked again. In a chat with the owner,
   show him the question so he can answer now, and on an answer follow
   the `park` skill's step 5.
-- A fragile area the adapter lists needs the owner's approval upfront.
+- A sensitive area the adapter lists needs the owner's approval upfront.
   Only a dated Decision in the plan, in his words, that approves building
   it counts. With one, build it. Without one, call the `park` skill and
   stop.
@@ -52,6 +52,13 @@ longer matches the code: add a dated note to the plan saying what passes
 and since which commit, and go on with the rest. If that changes what the
 owner decided (the criterion was the point of the phase), park the phase
 with the `park` skill.
+
+**The "before" pictures.** For each criterion a person can see, and
+where the adapter names a safe place to run the app, open the screen it
+is about at this starting commit and save a screenshot as
+`<evidence folder>/<plan-slug>-phase-N/before-AC-n.png`. Verify takes
+the matching "after" picture and ship shows the pair to the owner. With
+no safe place to run the app, skip this and say so in the Phase Log.
 
 Also check that each criterion can be met as written. Every page, field,
 button or flow it names must exist in the code, or this phase or a done

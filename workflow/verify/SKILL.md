@@ -48,8 +48,12 @@ For each criterion of the phase, in order:
    tools or the project's own browser test install) or a real terminal
    for a command-line tool.
 3. Record evidence as you go: the URL, the action, what appeared (a
-   screenshot path under the reports folder, a DOM text, a console or
-   server log line, a command and its output).
+   DOM text, a console or server log line, a command and its output).
+   For each criterion a person can see, save a screenshot of the same
+   screen build photographed, as
+   `<evidence folder>/<plan-slug>-phase-N/after-AC-n.png`, and look at
+   it: the picture must show the criterion's words true, and match the
+   plan's `## The picture` where the plan has one.
 4. Mark it:
    - **PASS** only with evidence that shows the criterion's words true.
    - **FAIL** with what happened instead and how to reproduce it.
@@ -75,6 +79,9 @@ Branch `<branch>` at `<short sha>`. App: <how it was started>, database <name>.
 | Criterion | Result | Evidence |
 |---|---|---|
 | AC-n <verbatim text> | PASS / FAIL / BLOCKED | <command, URL, screenshot, output> |
+
+## Before and after
+<per visible criterion: the before picture and the after picture as image links, and one plain sentence on what changed>
 
 ## Testing Checklist
 <the same, per item>

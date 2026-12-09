@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Copies the workflow commands (/resume, /align, /slice, /build, /verify, /review-loop, /ship, /wrap, /park) into the project so they also work in cloud sessions, finds the stack, commands, tests, base branch, CI, hosting, database and fragile areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports in plain language what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
+description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Copies the workflow commands (/resume, /align, /slice, /build, /verify, /review-loop, /ship, /drive, /wrap, /park) into the project so they also work in cloud sessions, finds the stack, commands, tests, base branch, CI, hosting, database and sensitive areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports in plain language what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
 ---
 
 # Setup
@@ -65,7 +65,10 @@ with a command that prints the part before `=`).
 **Where it runs**
 - Hosting and deploys (config files for Vercel, Netlify, Fly, Docker,
   cloud provider files), whether pushes build previews, and which branch
-  deploys to production.
+  deploys to production. Settle what a merge into the base branch does
+  (goes live for every user at once, or nothing until someone deploys)
+  and how to tell the live site is healthy afterwards (a deployment
+  status to read, a public URL that must answer).
 - Env variable names, grouped by what they are for.
 - Which database a local dev server would use. If the local env file
   points at production, or you cannot tell, write "not safe: assume
@@ -73,7 +76,7 @@ with a command that prints the part before `=`).
 - Any existing test environment: a second env file, a seed script, test
   accounts, a test login route.
 
-**What is fragile**
+**What is sensitive**
 - Paths that handle authentication and sessions, payments and billing,
   email and notifications, webhooks and other callbacks from external
   services, the database schema and migrations, scheduled jobs, admin or
@@ -107,13 +110,13 @@ or leave it and say why.
    updates the copies to the installed plugin's version.
 
 1. **`AGENTS.md`.** If missing, create it with short sections: The Stack,
-   Commands, Critical rules (the rules found under "What is fragile"),
-   Environment variables (names only), Tests, Deployment, Fragile areas,
+   Commands, Critical rules (the rules found under "What is sensitive"),
+   Environment variables (names only), Tests, Deployment, Sensitive areas,
    and a task-based reading guide pointing at the `context/` files. If it
    exists, keep its content and add only what is missing. Then add the
    `## Workflow Adapter` section from `templates/adapter.md`, every
    `<placeholder>` replaced with what was found. Mark a line `(assumed)`
-   when the code did not settle it. Fill "Autonomous level readiness"
+   when the code did not settle it. Fill "Ready for /drive"
    from step 1: "ready" with the path that proves it, or "missing" with
    one line on what to do.
 2. **`CLAUDE.md`.** If missing, create it with the single line `@AGENTS.md`
@@ -136,14 +139,14 @@ or leave it and say why.
    each. Add one more file per large area only when step 1 found rules
    specific to it. Where the project already keeps such docs elsewhere,
    point the adapter's "Living docs" line at them instead of copying.
-8. **`docs/plans/autonomous-readiness.md`**, only when at least one
+8. **`docs/plans/drive-readiness.md`**, only when at least one
    readiness item is missing: a plan in the template's shape, status
    `📋 Next — written by setup; next: align`, whose Current State lists
    each missing item with what was found, and whose Overview says what
    each one buys (the test database lets the agent try things without
    touching real data, and so on). Add its row under Next. Leave
-   Decisions and Acceptance criteria for `align`: choosing a test
-   database or giving the agent merge rights is the owner's decision.
+   Decisions and Acceptance criteria for `align`: choosing where the
+   test copy of the data lives is the owner's decision.
 
 ## 3. Check and commit
 
@@ -160,13 +163,18 @@ or leave it and say why.
 One message, short:
 
 - **What was found**, in five or six lines: the product, the stack, the
-  test result, where it deploys, the fragile areas.
+  test result, where it deploys, the sensitive areas.
 - **What was written**: the files, and the branch.
 - **Assumed, check these**: each `(assumed)` line of the adapter.
 - **Risks seen**, at most three (a dev server that points at production,
   no tests, secrets committed to git). Facts only; fix nothing here.
-- **Autonomous level**: ready, or what is missing, each item in one
-  everyday sentence that says what it is and what it is for.
+- **Letting Claude do the whole job (`/drive`)**: ready, or what is
+  missing, each item in one everyday sentence that says what it is and
+  what it is for.
+- **How publishing works here**: one sentence on what happens when a
+  change is merged (for example "it goes live for your users within
+  minutes"), and that Claude merges once its checks pass unless the plan
+  says the owner looks first.
 - **Using it from the cloud**: say that the commands now live inside the
   project, so once this branch is merged they work in a cloud session
   with nothing to install.
