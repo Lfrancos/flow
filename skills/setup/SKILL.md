@@ -154,9 +154,8 @@ or leave it and say why.
 - No secret value, token or connection string is in any written file.
 - The adapter's commands are the ones that ran in step 1.
 - Commit only the files written: `docs(workflow): set up the flow
-  workflow`. Do not push yet: the owner reads the report first. When they
-  accept, push the branch and open the pull request yourself; they only
-  press merge.
+  workflow`. Do not push yet: the owner reads the report first (step 4),
+  and step 5 publishes it when they accept.
 
 ## 4. Report
 
@@ -176,15 +175,45 @@ One message, short:
   minutes"), and that Claude merges once its checks pass unless the plan
   says the owner looks first.
 - **Using it from the cloud**: say that the commands now live inside the
-  project, so once this branch is merged they work in a cloud session
-  with nothing to install.
+  project, so as soon as they accept, the commands work in a cloud
+  session with nothing to install.
 - Then at most one message of questions, only for what the code could not
   answer and the workflow cannot run without. Each has a default the
   adapter already holds, so no answer is needed to continue.
-- Last line: the one thing to do next, in plain words: look at what was
-  written, say "accept it" (you then push the branch and open the pull
-  request for them to merge), and after that start every chat by typing
-  `/resume`.
+- Last line: the one thing to do next, in plain words: say "accept it"
+  and you will save it into the project; they press nothing on GitHub.
+
+## 5. When the owner accepts
+
+"Accept it", "yes", "ok" or any plain yes is the go-ahead. Setup then
+publishes its own change, start to finish. The owner is never sent to
+GitHub to press a button.
+
+1. **With a GitHub remote and `gh`:** push `docs/flow-setup`, open a pull
+   request titled `docs(workflow): set up the flow workflow` with the
+   report of step 4 as its body, and wait for its checks. When they
+   pass, or the repository has none, squash-merge it and delete the
+   branch (`gh pr merge --squash --delete-branch`), then switch to the
+   base branch and pull.
+2. **Without a remote or without `gh`:** switch to the base branch and
+   merge `docs/flow-setup` into it (`git merge --ff-only`, or a normal
+   merge when the base moved), then delete the branch. If there is a
+   remote, push the base branch.
+3. **If a check fails or GitHub refuses the merge** (a required review,
+   a protected branch): do not force it. A failing check on a change
+   that only adds documents is almost always a problem that was already
+   there: say so in plain words, with what failed. For a required
+   review, tell the owner in one sentence that this project asks a
+   person to approve each change, give the link, and say what to press.
+   That is the only case in which they go to GitHub.
+
+Then one short message: it is saved, the commands are ready here and in
+the cloud, and the next thing to do is open a new chat and type
+`/resume`. If the adapter says a merge puts the site live, add that this
+change only added documents, so nothing the users see has changed.
+
+If the owner asks for changes instead of accepting, make them on the
+branch, commit, and report again.
 
 ## Rules
 
