@@ -1,0 +1,14 @@
+{
+  "name": "flow",
+  "description": "The flow workflow for Claude Code: plan first, then build one phase per chat.",
+  "owner": {
+    "name": "Lorenzo Franco"
+  },
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./",
+      "description": "A plan-first workflow for building software with Claude Code. /flow:setup reads your codebase and prepares it."
+    }
+  ]
+}

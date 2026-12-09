@@ -1,0 +1,160 @@
+---
+name: setup
+description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Finds the stack, commands, tests, base branch, CI, hosting, database and fragile areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
+---
+
+# Setup
+
+Run once per repository, before any other flow skill. The answers come
+from the code. The owner is asked nothing the repository can answer, and
+at most one message of questions at the end.
+
+The templates are in `${CLAUDE_SKILL_DIR}/templates/`: `adapter.md`,
+`board.md`, `decisions.md`, `triage-log.md`.
+
+## 0. Check the ground
+
+- The folder is a git repository with at least one commit. If not, say so
+  and stop: the workflow lives on branches and pull requests.
+- Note whether it has a GitHub remote and whether `gh` is installed and
+  logged in (`gh auth status`). Without them the skills still write plans
+  and commits, but cannot open PRs. Report it; do not stop.
+- The working tree: if it has uncommitted changes, leave them alone and
+  say so. Setup stages only the files it writes.
+- If `AGENTS.md` already has a `## Workflow Adapter` section, this is a
+  rerun: read it first, keep every line the owner edited, and change only
+  what the code now contradicts. List each change in the final message.
+
+## 1. Read the codebase, without asking
+
+Read until each line below has an answer with a file path as its source,
+or is marked "not found". Use sub-agents for a large repository, one per
+group, and keep only their conclusions. Never open or print the values in
+env files, key files or secrets: read variable **names** only (from
+`.env.example`, from code that reads `process.env` or its equivalent, or
+with a command that prints the part before `=`).
+
+**What it is**
+- What the product does and for whom (README, landing copy, the main
+  routes or commands).
+- The stack: languages, framework, package manager, runtime version.
+- The directory layout and where each kind of code lives.
+- The data model: database engine, ORM or schema files, migration approach.
+
+**How it is worked on**
+- The base branch (`git symbolic-ref refs/remotes/origin/HEAD`), branch
+  names in use, and the commit message style of the last 30 commits.
+- The commands: install, dev server, tests (all, and one file), lint,
+  typecheck, build. Take them from the manifest's scripts, a Makefile, CI
+  files. Run the test command once and record the result and the time. A
+  red or missing suite is reported, never fixed here.
+- Tests: the framework, where test files live, what they are written
+  against, and whether any test reaches a real database or the network.
+- CI: workflow files, what runs on a PR, required checks if `gh` can read
+  them.
+- The language the existing docs, comments and commits are written in.
+- The owner: `git config user.name`, and the top author of `git shortlog -sn`.
+
+**Where it runs**
+- Hosting and deploys (config files for Vercel, Netlify, Fly, Docker,
+  cloud provider files), whether pushes build previews, and which branch
+  deploys to production.
+- Env variable names, grouped by what they are for.
+- Which database a local dev server would use. If the local env file
+  points at production, or you cannot tell, write "not safe: assume
+  production" for real-app checks. Never start the app to find out.
+- Any existing test environment: a second env file, a seed script, test
+  accounts, a test login route.
+
+**What is fragile**
+- Paths that handle authentication and sessions, payments and billing,
+  email and notifications, webhooks and other callbacks from external
+  services, the database schema and migrations, scheduled jobs, admin or
+  cross-tenant code, secrets, and any script that writes to a database or
+  calls an external service.
+- Rules the code already follows that a newcomer would break (an
+  authorization helper every route uses, a date helper, a naming rule).
+  Cite two or three call sites each.
+
+**What is in flight**
+- Open branches and PRs, TODO and FIXME counts by area, any existing
+  plans, roadmap or issue list, and existing `AGENTS.md`, `CLAUDE.md`,
+  `README.md`, `docs/` and `context/` content.
+
+## 2. Write the files
+
+Work on a new branch `docs/flow-setup` from the base branch. Write in the
+language found in step 1. Never overwrite a file that exists: add to it,
+or leave it and say why.
+
+1. **`AGENTS.md`.** If missing, create it with short sections: The Stack,
+   Commands, Critical rules (the rules found under "What is fragile"),
+   Environment variables (names only), Tests, Deployment, Fragile areas,
+   and a task-based reading guide pointing at the `context/` files. If it
+   exists, keep its content and add only what is missing. Then add the
+   `## Workflow Adapter` section from `templates/adapter.md`, every
+   `<placeholder>` replaced with what was found. Mark a line `(assumed)`
+   when the code did not settle it. Fill "Autonomous level readiness"
+   from step 1: "ready" with the path that proves it, or "missing" with
+   one line on what to do.
+2. **`CLAUDE.md`.** If missing, create it with the single line `@AGENTS.md`
+   so Claude Code loads the rules. If it exists and does not mention
+   `AGENTS.md`, add that line at the top and keep the rest.
+3. **`docs/plans/README.md`** from `templates/board.md`, and an empty
+   `docs/plans/done/` (with a `.gitkeep`). Seed the board from "What is in
+   flight": each existing plan or roadmap item gets a row under Next, each
+   open branch with unmerged work a row under Now, small TODOs worth
+   keeping go to Loose ends with today's date. Invent no work.
+4. **`docs/decisions/DECISIONS.md`** from `templates/decisions.md`. Add
+   one entry for each deliberate inconsistency found in step 1 only when
+   the code or a commit message states the reason; never guess a reason.
+5. **`REVIEW_TRIAGE_LOG.md`** from `templates/triage-log.md`.
+6. **`docs/testing/reports/.gitkeep`**.
+7. **`context/`**, the living docs, when the folder does not exist:
+   `project-overview.md` (what the product is, its main areas, the live
+   URL if found) and `architecture.md` (stack, directory layout, data
+   model, how a request flows). Facts with file paths, one or two pages
+   each. Add one more file per large area only when step 1 found rules
+   specific to it. Where the project already keeps such docs elsewhere,
+   point the adapter's "Living docs" line at them instead of copying.
+8. **`docs/plans/autonomous-readiness.md`**, only when at least one
+   readiness item is missing: a plan in the template's shape, status
+   `📋 Next — written by setup; next: align`, whose Current State lists
+   each missing item with what was found, and whose Overview says what
+   each one buys (the test database lets the agent try things without
+   touching real data, and so on). Add its row under Next. Leave
+   Decisions and Acceptance criteria for `align`: choosing a test
+   database or giving the agent merge rights is the owner's decision.
+
+## 3. Check and commit
+
+- Every path cited in the files exists (`git ls-files` or a file read).
+- No secret value, token or connection string is in any written file.
+- The adapter's commands are the ones that ran in step 1.
+- Commit only the files written: `docs(workflow): set up the flow
+  workflow`. Do not push and do not open a PR: the owner reads it first.
+
+## 4. Report
+
+One message, short:
+
+- **What was found**, in five or six lines: the product, the stack, the
+  test result, where it deploys, the fragile areas.
+- **What was written**: the files, and the branch.
+- **Assumed, check these**: each `(assumed)` line of the adapter.
+- **Risks seen**, at most three (a dev server that points at production,
+  no tests, secrets committed to git). Facts only; fix nothing here.
+- **Autonomous level**: ready, or the count of missing items and the plan
+  that lists them.
+- Then at most one message of questions, only for what the code could not
+  answer and the workflow cannot run without. Each has a default the
+  adapter already holds, so no answer is needed to continue.
+- Last line: `Next: read AGENTS.md, then open a new chat and type /flow:resume`.
+
+## Rules
+
+- Read values of secrets never; names only.
+- Never start the app, run a migration, a seed, or any script that writes
+  to a database or calls an external service.
+- Never change application code, CI or settings. Setup writes docs only.
+- A fact not found is written as "not found", never guessed.
