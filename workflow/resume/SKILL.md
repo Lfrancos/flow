@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Start-of-session briefing. Reads the project's board, plans, branches and open PRs, tells the owner where things stand and what to do next, and asks one question - continue, pick another plan, or bring in something new or urgent. New work goes through align when it needs a plan, and the board is reordered so nothing is lost. Use when the user runs /flow:resume, opens a session with "where are we", "what's next", "what should we work on", or brings new work that may change priorities.
+description: Start-of-session briefing. Reads the project's board, plans, branches and open PRs, tells the owner where things stand and what to do next, and asks one question - continue, pick another plan, or bring in something new or urgent. New work goes through align when it needs a plan, and the board is reordered so nothing is lost. Use when the user runs /resume, opens a session with "where are we", "what's next", "what should we work on", or brings new work that may change priorities.
 ---
 
 # Resume

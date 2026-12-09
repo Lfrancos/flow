@@ -1,6 +1,6 @@
 ---
 name: park
-description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /flow:park.
+description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
 ---
 
 # Park
@@ -8,7 +8,7 @@ description: Park a piece that cannot go on without the owner (a product questio
 Every step skill (slice, build, verify, review loop, ship) calls this
 procedure when the piece cannot go on without the owner. The owner keeps
 deciding the product, and the rest of the queue keeps moving while he
-does. `/flow:resume` shows every parked question before anything else.
+does. `/resume` shows every parked question before anything else.
 
 ## 0. Is it the owner's?
 
@@ -40,7 +40,7 @@ plan's own lists.
   upfront to build a fragile area). Park it the same way.
 
 A PR that is finished and waits only for the owner's merge is not
-parked. Ship leaves it ready and `/flow:resume` lists it under PRs
+parked. Ship leaves it ready and `/resume` lists it under PRs
 waiting.
 
 ## 1. Write it in the plan
@@ -86,7 +86,7 @@ Nothing waits only in the chat or the working tree.
    (`wip(<area>): <plan> phase N, parked`), then the plan and board
    change (`docs(plans): park <plan> phase N`).
 2. Run the adapter's docs check.
-3. Push. A parked piece must be visible to `/flow:resume` from any
+3. Push. A parked piece must be visible to `/resume` from any
    machine. If the branch has no PR yet, open a draft PR: with the
    `build` skill's title and body when it holds code, or titled
    `docs(plans): <plan>, parked on <owner>` when it holds only the plan.
@@ -97,7 +97,7 @@ When the owner is not in the chat and the session has a push
 notification tool (Claude Code's `PushNotification`), send one, under
 200 characters, one line, no markdown:
 
-`Parked <plan> phase N: <question>. I recommend <option>. Answer in /flow:resume.`
+`Parked <plan> phase N: <question>. I recommend <option>. Answer in /resume.`
 
 One notification per park; routine progress sends nothing. If the tool is
 missing, as it is for an agent another session started, put the exact
@@ -114,7 +114,7 @@ once, go to step 5 and continue.
 
 ## 5. When the answer comes
 
-Usually in `/flow:resume`, sometimes in any chat. Write the answer on the
+Usually in `/resume`, sometimes in any chat. Write the answer on the
 piece's branch, where the question is, even when the chat runs on another
 branch. If that branch is gone, start `docs/<slug>` from the base branch
 and write it there:

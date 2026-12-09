@@ -1,6 +1,6 @@
 # Plans
 
-> **Start every working session here** (or type `/flow:resume`, which reads
+> **Start every working session here** (or type `/resume`, which reads
 > this page for you). It lists every plan in the repository and where it
 > stands.
 

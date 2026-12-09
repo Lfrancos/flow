@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "description": "A plan-first workflow for building software with Claude Code: align once in writing, then slice, build, verify, review and ship one phase per chat. /flow:setup reads your codebase and prepares it.",
+  "description": "A plan-first workflow for building software with Claude Code. /flow:setup reads your codebase, copies the workflow commands into the project so they also work in cloud sessions, and writes the project rules they follow.",
   "author": {
     "name": "Lorenzo Franco"
   }

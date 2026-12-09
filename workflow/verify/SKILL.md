@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check a built phase against its plan's acceptance criteria in the real app, and write an evidence report where every pass cites a command, URL, screenshot or output. Use when the user runs /flow:verify, after a build, or when a plan's next step says "verify". Marks a criterion passed only with evidence; anything unproven is BLOCKED.
+description: Check a built phase against its plan's acceptance criteria in the real app, and write an evidence report where every pass cites a command, URL, screenshot or output. Use when the user runs /verify, after a build, or when a plan's next step says "verify". Marks a criterion passed only with evidence; anything unproven is BLOCKED.
 ---
 
 # Verify

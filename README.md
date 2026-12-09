@@ -1,88 +1,135 @@
 # flow
 
-Un workflow para construir software con Claude Code. Primero se acuerda
-por escrito qué se va a construir. Después Claude lo construye por fases,
-una fase por chat, sin volver a preguntar lo que ya quedó escrito.
+Una forma ordenada de construir tu producto con Claude.
 
-Todo vive en el repositorio: los planes, las decisiones y la evidencia de
-cada prueba. Un chat nuevo lee esos archivos y sigue donde quedó el
-anterior.
+Primero le cuentas a Claude qué quieres y él lo deja por escrito. Después
+lo construye por partes pequeñas, y cada parte queda probada antes de
+pasar a la siguiente. Todo queda guardado en tu proyecto, así que mañana
+Claude sabe dónde quedó hoy sin que tengas que explicarle de nuevo.
 
-## Requisitos
+No necesitas saber programar para usarlo.
 
-- [Claude Code](https://claude.com/claude-code)
-- Un proyecto en git con al menos un commit
-- git 2.38 o más nuevo y Node 18 o más nuevo
-- Recomendado: el repositorio en GitHub y `gh` instalado, para abrir pull requests
+## Qué necesitas
 
-## Instalación
+- Claude Code, en la aplicación de escritorio o en la terminal.
+- Tu proyecto abierto en Claude Code.
+- Tu proyecto guardado en GitHub. Si no lo está, pídeselo a Claude:
+  "sube este proyecto a GitHub".
 
-Dentro de Claude Code, en la carpeta de tu proyecto:
+## Instalarlo, una sola vez
+
+Abre tu proyecto en Claude Code y pega este mensaje:
+
+> Instala el plugin flow desde el repositorio Lfrancos/flow de GitHub.
+
+Claude hace la instalación. Si te pide permiso para ejecutar un comando,
+acepta. Después cierra ese chat y abre uno nuevo.
+
+<details>
+<summary>Si prefieres escribir los comandos tú</summary>
 
 ```
-/plugin marketplace add <usuario>/flow
-/plugin install flow@flow
+claude plugin marketplace add Lfrancos/flow
+claude plugin install flow@flow
 ```
 
-Después, una sola vez por proyecto:
+</details>
+
+## Prepararlo en tu proyecto, una sola vez
+
+En un chat nuevo escribe:
 
 ```
 /flow:setup
 ```
 
-`/flow:setup` no te entrevista. Lee tu código y encuentra el stack, los
-comandos, los tests, dónde se despliega y qué partes son delicadas
-(autenticación, pagos, base de datos). Con eso escribe:
+Claude lee tu proyecto completo. No te hace un cuestionario. Él solo
+encuentra cómo está hecho, cómo se prueba y qué partes son delicadas, por
+ejemplo los pagos o el inicio de sesión.
 
-| Archivo | Para qué sirve |
-|---------|----------------|
-| `AGENTS.md`, sección "Workflow Adapter" | Las reglas de tu proyecto que leen todos los pasos |
-| `docs/plans/README.md` | El tablero: qué se hace ahora, qué sigue, qué está parado |
-| `docs/decisions/DECISIONS.md` | Por qué el código hace lo que hace |
-| `REVIEW_TRIAGE_LOG.md` | Qué se decidió sobre cada hallazgo de revisión |
-| `context/` | Cómo funciona hoy cada parte del proyecto |
+Al terminar te cuenta en palabras sencillas qué encontró y qué preparó.
+Si estás de acuerdo, respóndele **"acéptalo"**. Te deja un botón de
+"Merge" en GitHub. Lo presionas y queda listo.
 
-Lo deja en la rama `docs/flow-setup`, sin hacer push, para que lo leas
-antes de aceptarlo. No cambia código y no arranca tu aplicación.
+Durante esa preparación Claude no cambia tu producto ni toca tus datos.
+Solo agrega documentos de organización.
 
-## Uso diario
+## Usarlo todos los días
 
-Cada chat hace un solo paso y termina con `/flow:wrap`. El chat siguiente
-empieza con `/flow:resume`.
+Empieza cada chat escribiendo `/resume`. Claude te dice dónde quedó todo
+y qué recomienda hacer. Termina cada chat con `/wrap`, para que guarde lo
+que hizo.
 
-| Paso | Comando | Qué hace |
-|------|---------|----------|
-| Empezar | `/flow:resume` | Dice dónde quedó todo y recomienda qué hacer |
-| 1 | `/flow:align` | Te entrevista sobre una idea y escribe el plan |
-| 2 | `/flow:slice` | Parte el plan en fases de un chat cada una |
-| 3 | `/flow:build` | Construye una fase, con los tests primero, y abre un PR borrador |
-| 4 | `/flow:verify` | Comprueba cada criterio en la aplicación real y guarda la evidencia |
-| 5 | `/flow:review-loop` | Revisa el cambio, decide cada hallazgo y arregla lo que toca |
-| 6 | `/flow:ship` | Comprueba todo, deja el PR listo y te dice cómo probarlo |
-| Terminar | `/flow:wrap` | Guarda lo hecho en el plan y hace push |
+Entre esos dos, un chat hace un solo paso:
 
-Cuando Claude encuentra una pregunta que solo tú puedes responder, usa
-`/flow:park`: escribe la pregunta con su recomendación en el plan y sigue
-con otra cosa. `/flow:resume` te la muestra primero.
+| Escribes | Claude hace esto |
+|----------|------------------|
+| `/align` | Te hace preguntas sobre tu idea, una a la vez, y escribe el plan |
+| `/slice` | Divide el plan en partes pequeñas |
+| `/build` | Construye una parte |
+| `/verify` | La prueba en tu aplicación y guarda la evidencia |
+| `/review-loop` | Revisa su propio trabajo y corrige los errores |
+| `/ship` | Confirma que todo pasó y te la deja lista para aprobar |
 
-En este nivel tú haces el merge de cada PR. Claude nunca lo hace.
+No tienes que memorizar el orden. `/resume` siempre te dice cuál sigue.
 
-## Nivel autónomo
+Si Claude encuentra algo que solo tú puedes decidir, por ejemplo qué debe
+ver un cliente, no adivina. Anota la pregunta con su recomendación y te
+la muestra la próxima vez que escribas `/resume`.
 
-En el nivel autónomo Claude toma la cola del tablero, construye, prueba y
-hace el merge sin que estés en el chat. Necesita una base de datos de
-pruebas, cuentas de prueba, un lugar seguro donde correr la aplicación y
-CI. `/flow:setup` revisa cuáles de esas piezas ya tienes y escribe un plan
-con las que faltan (`docs/plans/autonomous-readiness.md`).
+Tú apruebas cada cambio con el botón "Merge" de GitHub. Claude nunca lo
+aprueba por ti.
 
-Los skills de ese nivel (`drive`, el merge propio y el agente `tester`)
-todavía no están en este plugin.
+## Usarlo desde la nube
+
+No hay nada más que instalar. Al preparar tu proyecto, los comandos
+quedan guardados dentro del proyecto mismo. Por eso funcionan igual en
+[claude.ai/code](https://claude.ai/code), en tu celular y en el
+computador de cualquier persona de tu equipo.
+
+1. Entra a claude.ai/code.
+2. Elige tu proyecto.
+3. Escribe `/resume`.
+
+La única condición es haber presionado "Merge" después de `/flow:setup`.
+
+## Que Claude trabaje solo
+
+El siguiente nivel es que Claude tome la lista de pendientes, construya,
+pruebe y apruebe los cambios sin que estés presente. Para eso tu proyecto
+necesita cuatro cosas:
+
+- Una copia de prueba de tus datos, para que Claude pruebe sin tocar los
+  datos reales de tus clientes.
+- Un usuario de prueba, para que Claude entre a tu aplicación sin usar
+  tu contraseña.
+- Un lugar seguro donde abrir la aplicación para probarla.
+- Revisiones automáticas que corren cada vez que algo cambia.
+
+`/flow:setup` revisa cuáles ya tienes. Las que falten quedan anotadas
+como un plan en tu lista de pendientes, y Claude te ayuda a montarlas con
+los mismos pasos de arriba.
+
+El comando que hace trabajar a Claude solo todavía no está incluido.
+Llega en la siguiente versión.
 
 ## Actualizar
 
-```
-/plugin marketplace update flow
-```
+Pega este mensaje en Claude Code:
 
-Volver a correr `/flow:setup` es seguro. Actualiza lo que escribió y
-conserva lo que editaste a mano.
+> Actualiza el plugin flow y vuelve a correr /flow:setup.
+
+Claude trae la versión nueva de los comandos y conserva todo lo que tú
+cambiaste a mano.
+
+## Para personas técnicas
+
+- El plugin tiene un solo skill, `setup`. Los skills del flujo están en
+  `workflow/` y `scripts/install-skills.mjs` los copia a
+  `.claude/skills/` del proyecto, con un registro en
+  `.claude/skills/.flow.json`. Van en el repositorio porque las sesiones
+  en la nube no cargan plugins de un marketplace.
+- Un skill propio del proyecto con el mismo nombre no se sobrescribe.
+- Las reglas del proyecto están en `AGENTS.md`, sección "Workflow
+  Adapter". Los skills la leen primero y la siguen.
+- Requiere git 2.38 o más nuevo y Node 18 o más nuevo.

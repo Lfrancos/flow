@@ -1,6 +1,6 @@
 ---
 name: slice
-description: Cut an aligned plan into phases that each fit one fresh session, can be demoed on their own and declare what blocks them, then write them into the plan's Implementation Plan without waiting for approval. Use when the user runs /flow:slice, asks to slice or break up a plan, or when a board item says "next: slice". Writes the phase list only; never builds.
+description: Cut an aligned plan into phases that each fit one fresh session, can be demoed on their own and declare what blocks them, then write them into the plan's Implementation Plan without waiting for approval. Use when the user runs /slice, asks to slice or break up a plan, or when a board item says "next: slice". Writes the phase list only; never builds.
 ---
 
 # Slice

@@ -1,13 +1,13 @@
 ---
 name: wrap
-description: End-of-chat close-out. Writes the session into the active plan's Phase Log, updates its status line and board row, runs the docs check, commits and pushes, says plainly what is left on a branch without a PR, lists at most three things waiting on the owner, and ends with "Next: open a new chat and type /flow:resume" and the branch and PR the work is on. Use when the user runs /flow:wrap, says "wrap up", "we're done", or when the chat's one step is finished.
+description: End-of-chat close-out. Writes the session into the active plan's Phase Log, updates its status line and board row, runs the docs check, commits and pushes, says plainly what is left on a branch without a PR, lists at most three things waiting on the owner, and ends with "Next: open a new chat and type /resume" and the branch and PR the work is on. Use when the user runs /wrap, says "wrap up", "we're done", or when the chat's one step is finished.
 ---
 
 # Wrap
 
 The last thing in every chat. A chat does one step (align, slice, build a
 phase, verify it, review it, or ship it), then wraps. The next chat starts
-with `/flow:resume` and reads only what this step wrote into the
+with `/resume` and reads only what this step wrote into the
 repository.
 
 ## 1. Write it down
@@ -53,9 +53,9 @@ One short message:
   to merge, a question to answer, an owner step from the Phase Log). Write
   "nothing" if there are none. Anything past three stays in the Phase Log.
 - The last line names where the work is, exactly in this shape:
-  `Next: open a new chat and type /flow:resume (branch <branch>, PR <link>)`.
+  `Next: open a new chat and type /resume (branch <branch>, PR <link>)`.
   With no branch or PR left open by this chat:
-  `Next: open a new chat and type /flow:resume`
+  `Next: open a new chat and type /resume`
 
 ## Rules
 

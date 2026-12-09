@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Close a built, verified and reviewed phase - check every gate on the head commit, write the "To try" steps for the owner, mark the PR ready and hand it to the owner to merge. After the merge, records it and moves the plan forward. Use when the user runs /flow:ship, after the review loop ends clean, or when a plan's next step says "ship". At the basic level it never merges.
+description: Close a built, verified and reviewed phase - check every gate on the head commit, write the "To try" steps for the owner, mark the PR ready and hand it to the owner to merge. After the merge, records it and moves the plan forward. Use when the user runs /ship, after the review loop ends clean, or when a plan's next step says "ship". At the basic level it never merges.
 ---
 
 # Ship
@@ -62,7 +62,7 @@ Follow the adapter's merge rule and the plan's `**Merge:**` line.
 - **The owner merges** (the basic level, and any piece in a fragile
   area): do not merge. Final message: the PR link, the gates with their
   evidence in one line each, the "To try" steps, and "Waiting on you:
-  merge PR #N". The piece is not parked; `/flow:resume` lists it under
+  merge PR #N". The piece is not parked; `/resume` lists it under
   PRs waiting.
 - **The adapter and the plan both grant the agent the merge:** that is
   the autonomous level. This version of the skill does not merge. Leave
@@ -70,7 +70,7 @@ Follow the adapter's merge rule and the plan's `**Merge:**` line.
 
 ## 4. After the owner merges
 
-When a later chat (usually `/flow:resume`) finds the PR merged, nothing
+When a later chat (usually `/resume`) finds the PR merged, nothing
 more is owed for the phase: its log line and board row were written
 before the merge. If the PR was closed without merging, add a dated Phase
 Log line with the reason the owner gave, and set the status line and

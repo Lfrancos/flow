@@ -1,6 +1,6 @@
 ---
 name: align
-description: Interview the owner about a new piece of work, one question at a time, and write the result into the project's plan file so later sessions build without asking again. Use when the user runs /flow:align, asks to align or grill on a feature, bug or idea before building, or when a board item has no plan yet. Writes the plan; never builds.
+description: Interview the owner about a new piece of work, one question at a time, and write the result into the project's plan file so later sessions build without asking again. Use when the user runs /align, asks to align or grill on a feature, bug or idea before building, or when a board item has no plan yet. Writes the plan; never builds.
 ---
 
 # Align

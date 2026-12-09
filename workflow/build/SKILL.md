@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build one phase of a sliced plan, test first, in one session - a branch, tests at the plan's seams that fail before the change and pass after, one commit, a phase log line, and the branch pushed with a draft PR. Use when the user runs /flow:build, says "build phase N of <plan>", or "continue <plan>" when its next step is a build. Never marks the PR ready or the plan done.
+description: Build one phase of a sliced plan, test first, in one session - a branch, tests at the plan's seams that fail before the change and pass after, one commit, a phase log line, and the branch pushed with a draft PR. Use when the user runs /build, says "build phase N of <plan>", or "continue <plan>" when its next step is a build. Never marks the PR ready or the plan done.
 ---
 
 # Build

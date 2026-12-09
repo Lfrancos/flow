@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Finds the stack, commands, tests, base branch, CI, hosting, database and fragile areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
+description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Copies the workflow commands (/resume, /align, /slice, /build, /verify, /review-loop, /ship, /wrap, /park) into the project so they also work in cloud sessions, finds the stack, commands, tests, base branch, CI, hosting, database and fragile areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports in plain language what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
 ---
 
 # Setup
@@ -8,6 +8,13 @@ description: Prepare a repository for the flow workflow by reading the codebase 
 Run once per repository, before any other flow skill. The answers come
 from the code. The owner is asked nothing the repository can answer, and
 at most one message of questions at the end.
+
+**Who you are talking to.** Assume the owner is not a programmer. Every
+message to them uses everyday words: say "the list of what to do next",
+not "the board"; "a safe copy of your data to test on", not "a test
+database". No file paths, commands or jargon in the message unless they
+ask for the technical detail, and then give it. The files you write stay
+precise and technical: agents read those.
 
 The templates are in `${CLAUDE_SKILL_DIR}/templates/`: `adapter.md`,
 `board.md`, `decisions.md`, `triage-log.md`.
@@ -87,6 +94,18 @@ Work on a new branch `docs/flow-setup` from the base branch. Write in the
 language found in step 1. Never overwrite a file that exists: add to it,
 or leave it and say why.
 
+0. **The workflow commands.** Run, from the repository root:
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/install-skills.mjs"`.
+   It copies the workflow skills into `.claude/skills/` and records them
+   in `.claude/skills/.flow.json`. They are part of the repository from
+   then on, so a cloud session, a teammate or a scheduled run gets them
+   with the clone and nobody installs anything. It never overwrites a
+   skill the project already had under the same name: it prints those as
+   skipped, and you report each one. If `.gitignore` ignores `.claude/`
+   (`git check-ignore .claude/skills`), stage these files with
+   `git add -f` and say so in the report. On a rerun the same command
+   updates the copies to the installed plugin's version.
+
 1. **`AGENTS.md`.** If missing, create it with short sections: The Stack,
    Commands, Critical rules (the rules found under "What is fragile"),
    Environment variables (names only), Tests, Deployment, Fragile areas,
@@ -132,7 +151,9 @@ or leave it and say why.
 - No secret value, token or connection string is in any written file.
 - The adapter's commands are the ones that ran in step 1.
 - Commit only the files written: `docs(workflow): set up the flow
-  workflow`. Do not push and do not open a PR: the owner reads it first.
+  workflow`. Do not push yet: the owner reads the report first. When they
+  accept, push the branch and open the pull request yourself; they only
+  press merge.
 
 ## 4. Report
 
@@ -144,12 +165,18 @@ One message, short:
 - **Assumed, check these**: each `(assumed)` line of the adapter.
 - **Risks seen**, at most three (a dev server that points at production,
   no tests, secrets committed to git). Facts only; fix nothing here.
-- **Autonomous level**: ready, or the count of missing items and the plan
-  that lists them.
+- **Autonomous level**: ready, or what is missing, each item in one
+  everyday sentence that says what it is and what it is for.
+- **Using it from the cloud**: say that the commands now live inside the
+  project, so once this branch is merged they work in a cloud session
+  with nothing to install.
 - Then at most one message of questions, only for what the code could not
   answer and the workflow cannot run without. Each has a default the
   adapter already holds, so no answer is needed to continue.
-- Last line: `Next: read AGENTS.md, then open a new chat and type /flow:resume`.
+- Last line: the one thing to do next, in plain words: look at what was
+  written, say "accept it" (you then push the branch and open the pull
+  request for them to merge), and after that start every chat by typing
+  `/resume`.
 
 ## Rules
 

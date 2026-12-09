@@ -8,6 +8,11 @@ not found in the code: check it. -->
 - **Level:** basic. The owner merges every PR. (The autonomous level,
   where the agent merges and runs the queue alone, needs the items under
   "Autonomous level readiness" below.)
+- **Talking to the owner:** plain, everyday language in every chat
+  message, in the owner's language. No jargon, file paths or commands
+  unless they ask for the technical detail. Explain what something is
+  for before asking them to decide or do it. Files written into the
+  repository stay precise.
 - **Language:** <language of everything written into the repo>. Chat is free.
 - **Owner:** <name>. Ask business, user-visible, money, risk and data
   questions, by parking; decide technical choices alone and record the reason.
