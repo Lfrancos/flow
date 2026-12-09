@@ -116,7 +116,8 @@ Hay dos formas de trabajar.
 
 ### Dejar que Claude haga todo: `/drive`
 
-Después de la entrevista escribes `/drive` y Claude se encarga del resto.
+La entrevista termina en su propio chat: Claude guarda el plan y te pide
+abrir un chat nuevo. Ahí escribes `/drive` y Claude se encarga del resto.
 Divide el plan, construye cada parte, la prueba, la revisa y la publica,
 una tras otra, sin que estés presente.
 
@@ -130,7 +131,7 @@ Un chat hace un solo paso y termina con `/wrap`.
 
 | Escribes | Claude hace esto |
 |----------|------------------|
-| `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay y escribe el plan |
+| `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay, escribe el plan y cierra el chat |
 | `/slice` | Divide el plan en partes pequeñas |
 | `/build` | Construye una parte y toma la foto del "antes" |
 | `/verify` | La prueba en tu aplicación y toma la foto del "después" |
