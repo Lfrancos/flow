@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Review a built phase's diff on two axes (the project's standards, and the plan it implements), triage every finding into the project's triage log, fix only Must-fix and Should-fix items test first, and repeat at most three rounds. Use when the user runs /review-loop, after verify passes, or when a plan's next step says "review".
+description: Revisa el diff de una fase construida en dos ejes (los estándares del proyecto, y el plan que implementa), clasifica cada hallazgo en el registro de revisiones del proyecto, corrige solo los Must-fix y Should-fix con las pruebas primero, y repite máximo tres rondas. Úsalo cuando el usuario corre /review-loop, después de que verify pasa, o cuando el siguiente paso de un plan dice "review".
 ---
 
 # Review loop

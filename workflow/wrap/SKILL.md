@@ -1,6 +1,6 @@
 ---
 name: wrap
-description: End-of-chat close-out. Writes the session into the active plan's Phase Log, updates its status line and board row, runs the docs check, commits and pushes, says plainly what is left on a branch without a PR, lists at most three things waiting on the owner, and ends with "Next: open a new chat and type /resume" and the branch and PR the work is on. Use when the user runs /wrap, says "wrap up", "we're done", or when the chat's one step is finished.
+description: Cierre al final del chat. Escribe la sesión en el Phase Log del plan activo, actualiza su línea de estado y su fila en el tablero, corre la revisión de documentos, hace commit y push, dice claramente qué queda en una rama sin PR, lista máximo tres cosas que esperan al dueño, y termina con "Next: open a new chat and type /resume" y la rama y el PR donde está el trabajo. Úsalo cuando el usuario corre /wrap, dice "wrap up", "we're done", "cerremos" o "terminamos", o cuando el único paso del chat ya terminó.
 ---
 
 # Wrap

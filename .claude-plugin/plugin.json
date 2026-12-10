@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "description": "A plan-first workflow for building software with Claude Code. /flow:setup reads your codebase, copies the workflow commands into the project so they also work in cloud sessions, and writes the project rules they follow.",
+  "description": "Un flujo para construir software con Claude Code, empezando por el plan. /flow:setup lee tu proyecto, copia los comandos del flujo dentro del proyecto para que también funcionen en la nube, y escribe las reglas del proyecto que esos comandos siguen.",
   "author": {
     "name": "Lorenzo Franco"
   },

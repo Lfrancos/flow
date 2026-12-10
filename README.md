@@ -141,6 +141,9 @@ Un chat hace un solo paso y termina con `/wrap`.
 
 No tienes que memorizar el orden. `/resume` siempre te dice cuál sigue.
 
+Cada comando explicado con calma, y lo que significan las palabras en
+inglés que vas a ver en tu proyecto, están en la [guía en español](GUIA.md).
+
 ### Cuando Claude necesita algo tuyo
 
 Si en medio del trabajo aparece una pregunta que solo tú puedes
