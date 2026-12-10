@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Close a built, verified, reviewed and tested phase and merge it - check every gate on the head commit, make the docs true, put together the before-and-after evidence, mark the PR ready, merge when nothing real stands in the way and the go-ahead exists (the plan grants it, or the owner says "merge"), then check that production is healthy and undo its own merge if it is not. Use when the user runs /ship, says "merge", "merge it", "publish it" or "ship it", after the tester passes (or the review loop ends clean, with no tester), or when a plan's next step says "ship".
+description: Close a built, verified, reviewed and tested phase and merge it - check every gate on the head commit, make the docs true, put together the before-and-after evidence, mark the PR ready, merge when nothing real stands in the way and the go-ahead exists (the plan grants it, or the owner says "merge"), then check that production is healthy and undo its own merge if it is not. Use when the user runs /ship, says "merge", "merge it", "publish it" or "ship it", "haz el merge", "publícalo", after the tester passes (or the review loop ends clean, with no tester), or when a plan's next step says "ship".
 ---
 
 # Ship
