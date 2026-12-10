@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check a built phase against its plan's acceptance criteria in the real app, and write an evidence report where every pass cites a command, URL, screenshot or output. Use when the user runs /verify, after a build, or when a plan's next step says "verify". Marks a criterion passed only with evidence; anything unproven is BLOCKED.
+description: Comprueba una fase construida contra los criterios de aceptación de su plan en la aplicación real, y escribe un informe de evidencia donde cada criterio que pasa cita un comando, una URL, una captura o una salida. Úsalo cuando el usuario corre /verify, después de un build, o cuando el siguiente paso de un plan dice "verify". Marca un criterio como pasado solo con evidencia; lo que no se pudo probar queda BLOCKED.
 ---
 
 # Verify

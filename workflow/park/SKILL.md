@@ -1,6 +1,6 @@
 ---
 name: park
-description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
+description: Deja en espera una pieza que no puede seguir sin el dueño (una pregunta de producto, o un paso del dueño como una credencial o una acción en una cuenta externa). Escribe en el plan la pregunta, la recomendación y a qué lleva cada respuesta, marca como en espera su línea de estado y su fila en el tablero, hace commit y push del trabajo, manda un aviso, y nombra el siguiente plan de la cola. Todos los skills de pasos lo llaman en vez de preguntar a mitad de un paso. Úsalo cuando un paso choca con algo que solo el dueño puede decidir o hacer, o cuando el usuario corre /park.
 ---
 
 # Park

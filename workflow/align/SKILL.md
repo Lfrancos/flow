@@ -1,6 +1,6 @@
 ---
 name: align
-description: Interview the owner about a new piece of work, one question at a time, and write the result into the project's plan file so later sessions build without asking again. Use when the user runs /align, asks to align or grill on a feature, bug or idea before building, or when a board item has no plan yet. Writes the plan; never builds.
+description: Entrevista al dueño sobre un trabajo nuevo, una pregunta a la vez, y escribe el resultado en el archivo de plan del proyecto para que las sesiones siguientes construyan sin volver a preguntar. Úsalo cuando el usuario corre /align, pide alinear o hacerle preguntas (align, grill, "alineemos", "entrevístame") sobre una función, un error o una idea antes de construir, o cuando un elemento del tablero todavía no tiene plan. Escribe el plan; nunca construye.
 ---
 
 # Align

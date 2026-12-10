@@ -1,6 +1,6 @@
 ---
 name: slice
-description: Cut an aligned plan into phases that each fit one fresh session, can be demoed on their own and declare what blocks them, then write them into the plan's Implementation Plan without waiting for approval. Use when the user runs /slice, asks to slice or break up a plan, or when a board item says "next: slice". Writes the phase list only; never builds.
+description: Corta un plan alineado en fases que caben cada una en una sesión nueva, se pueden mostrar por sí solas y dicen qué las bloquea, y las escribe en el Implementation Plan del plan sin esperar aprobación. Úsalo cuando el usuario corre /slice, pide dividir un plan (slice, break up, "divide el plan"), o cuando un elemento del tablero dice "next: slice". Solo escribe la lista de fases; nunca construye.
 ---
 
 # Slice

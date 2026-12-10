@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Close a built, verified and reviewed phase and merge it - check every gate on the head commit, put together the before-and-after evidence, mark the PR ready, merge when nothing real stands in the way and the go-ahead exists (the plan grants it, or the owner says "merge"), then check that it went live. Use when the user runs /ship, says "merge", "merge it", "publish it" or "ship it", after the review loop ends clean, or when a plan's next step says "ship".
+description: Cierra una fase construida, verificada y revisada y la une a la rama principal - revisa cada compuerta en el último commit, arma la evidencia del antes y el después, marca el PR como listo, hace merge cuando nada real lo impide y existe la luz verde (el plan la da, o el dueño dice "merge"), y luego comprueba que quedó publicada. Úsalo cuando el usuario corre /ship, dice "merge", "merge it", "publish it", "ship it", "haz el merge" o "publícalo", después de que el ciclo de revisión termina limpio, o cuando el siguiente paso de un plan dice "ship".
 ---
 
 # Ship

@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Start-of-session briefing. Reads the project's board, plans, branches and open PRs, tells the owner where things stand and what to do next, and asks one question - continue, pick another plan, or bring in something new or urgent. New work goes through align when it needs a plan, and the board is reordered so nothing is lost. Use when the user runs /resume, opens a session with "where are we", "what's next", "what should we work on", or brings new work that may change priorities.
+description: Resumen al empezar la sesión. Lee el tablero del proyecto, los planes, las ramas y los PR abiertos, le dice al dueño cómo están las cosas y qué hacer después, y hace una sola pregunta - seguir, escoger otro plan, o traer algo nuevo o urgente. El trabajo nuevo pasa por align cuando necesita un plan, y el tablero se reordena para que nada se pierda. Úsalo cuando el usuario corre /resume, abre una sesión con "where are we", "what's next", "what should we work on", "dónde quedamos", "qué sigue" o "en qué trabajamos", o trae trabajo nuevo que puede cambiar las prioridades.
 ---
 
 # Resume
