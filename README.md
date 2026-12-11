@@ -15,6 +15,10 @@ No necesitas saber programar para usarlo.
    Si tienes una imagen en la cabeza, se la muestras. Puedes dibujar
    encima de una foto de tu aplicación, pegar un boceto hecho a mano, o
    pedirle a Claude que la dibuje y corregirlo hasta que sea esa.
+   Al final Claude te cuenta lo que entendió y te muestra un dibujo de
+   lo que se está imaginando: la pantalla terminada, o un diagrama del
+   proceso si es algo que no se ve. Si tú te imaginabas otra cosa, lo
+   corriges sobre el dibujo hasta que sea eso.
 2. **Un plan escrito.** Claude deja por escrito lo que acordaron: qué se
    construye, qué queda por fuera, y cómo se va a comprobar que funciona.
 3. **Claude construye, por partes.** Cada parte se prueba en tu
@@ -131,13 +135,14 @@ Un chat hace un solo paso y termina con `/wrap`.
 
 | Escribes | Claude hace esto |
 |----------|------------------|
-| `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay, escribe el plan y cierra el chat |
+| `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay, te muestra un dibujo de lo que entendió, escribe el plan y cierra el chat |
 | `/slice` | Divide el plan en partes pequeñas |
 | `/build` | Construye una parte y toma la foto del "antes" |
 | `/verify` | La prueba en tu aplicación y toma la foto del "después" |
 | `/review-loop` | Revisa su propio trabajo y corrige los errores |
 | `/ship` | Confirma que todo pasó, te muestra el antes y el después, y lo publica |
 | `/wrap` | Guarda lo que hizo en el chat |
+| `/prepare` | Te acompaña, paso a paso, a dejar listo lo que Claude necesita para trabajar solo |
 
 No tienes que memorizar el orden. `/resume` siempre te dice cuál sigue.
 
@@ -149,18 +154,35 @@ otra cosa. Te la muestra la próxima vez que escribas `/resume`.
 
 ## Qué necesita `/drive` para funcionar bien
 
-Para probar sin riesgo, Claude necesita tres cosas en tu proyecto:
+Para trabajar solo y sin riesgo, Claude necesita cuatro cosas:
 
-- Una copia de prueba de tus datos, para no tocar los datos reales de
-  tus clientes.
-- Un usuario de prueba, para entrar a tu aplicación sin usar tu
+- **Acceso a tu proyecto en GitHub**, desde tu computador y desde la
+  nube. Si tu proyecto está en la cuenta de tu empresa o en una segunda
+  cuenta, Claude también necesita permiso en esa cuenta.
+- **Una base de datos de desarrollo**: una copia aparte, con datos
+  inventados, para no tocar los datos reales de tus clientes.
+- **Un usuario de prueba**, para entrar a tu aplicación sin usar tu
   contraseña.
-- Un lugar seguro donde abrir la aplicación.
+- **Un lugar seguro donde abrir la aplicación.**
 
-`/flow:setup` revisa cuáles ya tienes. Las que falten quedan anotadas
-como un plan en tu lista de pendientes, y Claude te ayuda a montarlas.
-Mientras falten, Claude construye igual, pero se detiene antes de
-publicar lo que no pudo probar.
+`/flow:setup` revisa cuáles ya tienes. Para las que falten escribe
+`/prepare`: Claude hace él mismo todo lo que puede, y a ti solo te pide
+lo que necesita tus manos (crear una cuenta, presionar "instalar",
+pegar una clave en un lugar donde él no la ve), con los pasos exactos.
+Después de cada paso revisa que haya funcionado.
+
+`/drive` también lo revisa antes de empezar, mientras estás en el chat.
+Si falta algo, no lo intenta a ciegas: te dice qué falta y te da tres
+opciones:
+
+1. **Montarlo ahora con Claude** (lo recomendado).
+2. **Trabajar sobre la base de datos real de tu proyecto, bajo tu
+   propio riesgo.** Se puede, pero no lo recomendamos. Si lo eliges,
+   Claude solo lee y agrega filas marcadas como prueba, nunca cambia ni
+   borra lo que ya estaba, no cambia la estructura de la base sin
+   preguntarte, y al final borra sus filas de prueba.
+3. **Seguir sin eso.** Claude construye igual, pero se detiene antes de
+   publicar lo que no pudo probar.
 
 ## Usarlo desde la nube
 
@@ -184,7 +206,8 @@ cambiaste a mano.
 
 ## Para personas técnicas
 
-- El plugin tiene un solo skill, `setup`. Los skills del flujo están en
+- El plugin tiene un solo skill, `setup`; `prepare` cierra con el dueño
+  lo que setup encontró pendiente. Los skills del flujo están en
   `workflow/` y `scripts/install-skills.mjs` los copia a
   `.claude/skills/` del proyecto, con un registro en
   `.claude/skills/.flow.json`. Van en el repositorio porque las sesiones

@@ -82,6 +82,11 @@ One message, short, in this order:
    step. One line for Next ("N plans waiting: ..."), one for the "To try"
    list, and one for loose ends.
 4. **Mismatches:** only if any.
+4b. **Not ready for Claude to work alone:** only if a `### Ready for
+   /drive` line in the adapter says missing, or a check failed while
+   gathering (a fetch or push refused, no access to the repository from
+   this session). One line each, in plain words, and that `/prepare`
+   sets it up with them step by step.
 5. **Recommendation:** one item and why. Prefer, in this order: what blocks
    other work or waits on the owner (a PR to merge, a question to answer);
    a piece already on a branch, at its next step; the top of the Now queue

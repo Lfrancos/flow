@@ -82,6 +82,11 @@ already answers:
    has, a real payment, a look only he can judge (a design, a text his
    customers read). Each becomes a "Before it goes live" line. Do not
    invent one: a check Claude can run itself is Claude's.
+   When the piece reads or writes data and the adapter's "Test
+   database" line says `missing`, say it here, in plain words, and offer
+   the `prepare` skill's step 3 choice (set up a development database,
+   recommended; use the real one at their own risk; or not now). Record
+   the answer; do not let the build find it out.
 8. The merge. The default is that Claude merges when every check passes,
    and the plan's `**Merge:**` line says so. Do not ask whether Claude
    may merge ordinary work: the owner cannot judge the code, and the
@@ -111,17 +116,52 @@ session can do:
   in the plan.
 
 Read every image he gives closely and say back what you see in it, one
-line per change, so a misread shows up now. Save each image he gave or
+line per change, so a misread shows up now. Whatever comes back here,
+the playback (step 3) still ends with Claude's own picture of the whole
+result. Save each image he gave or
 approved under `docs/plans/assets/<slug>/` and link it from the plan's
 `## The picture` section with one line on what it shows. Criteria about
 how something looks point at these files.
 
-## 3. Play it back
+## 3. Play it back, in words and in a picture
 
-One paragraph: the problem, who it is for, what success looks like, what is
-out, the key decisions, the merge permission. End with "Is that it?" If the
-owner corrects something, ask about the correction, then play it back again.
-The interview ends only when the owner confirms.
+Words alone leave room for two people to imagine two different things.
+The playback has two parts, in one message:
+
+1. **What I understood**, one paragraph: the problem, who it is for, what
+   success looks like, what is out, the key decisions, the merge
+   permission.
+2. **What I'm imagining**: a picture Claude draws of the finished
+   result, from everything said in the interview, introduced as "This is
+   what I picture when I put together what we talked about." Always
+   draw it, even when the owner already gave images (then draw the
+   result with those changes in place), and even when the piece is not a
+   screen:
+   - **Something people see:** a mockup of the screen or screens, with
+     the real labels, buttons and example data from the interview, in the
+     product's look where the code shows it (its colours, fonts, layout).
+   - **Something that happens behind the scenes** (an automation, a
+     notification, a rule): a simple diagram of the flow, who does what,
+     what triggers it, what each person receives, one example walked
+     through it.
+   - Mark on the picture, with short notes, what is new and what stays
+     as it is today.
+
+   Draw it as an inline visual when the session has a tool for it,
+   otherwise as a small self-contained HTML file the owner can open
+   (save it under `docs/plans/assets/<slug>/`), and say how to open it.
+
+End with "Is that it, or are you picturing something different? You can
+tell me, or draw on it." The owner corrects the picture or the words:
+change the picture, say back each change in one line, ask about anything
+the correction opens, and show the new version. Two or three rounds are
+normal. A correction that changes a decision updates `## Decisions` at
+once. The interview ends only when the owner confirms both.
+
+Save the approved picture as `docs/plans/assets/<slug>/understood.<ext>`
+(keep earlier rounds as `understood-v1`, `-v2`...) and put it first in
+the plan's `## The picture`, marked "approved by <owner> on <date>". It
+is the image build, verify and ship compare against.
 
 ## 4. Write the plan
 
@@ -137,7 +177,9 @@ section.
   rules.
 - **Implementation Plan**: leave the line "To be sliced." The slice step
   fills it.
-- **The picture**: the saved images with one line each, or "None".
+- **The picture**: the approved "what I'm imagining" picture first, then
+  the other saved images, one line each. "None" only when the owner
+  explicitly asked for words only.
 - **Owner checks**: "Before it goes live" and "After it is live", short.
 - **Open questions**: "None at alignment" or the dated list. A question
   that comes up later parks the piece through the `park` skill.

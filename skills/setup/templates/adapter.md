@@ -35,7 +35,16 @@ not found in the code: check it. -->
   real database or the network.
 - **Real-app checks:** <how to start the app for checking, its URL, which
   database it uses and how to log in; or "Not available: real-app criteria
-  are BLOCKED until a safe environment exists"; never production>.
+  are BLOCKED until a safe environment exists"; never production unless
+  the Test database line below says the owner accepted it>.
+- **Test database:** <one of: `separate: <name of the development
+  database or project>`; `real database, own risk: accepted by <owner>
+  on <date>, "<their words>"`; `missing`>. Only the owner's dated
+  words make the real database usable for checks. On the real database
+  Claude reads, and adds only rows marked as tests (a `flow-test`
+  prefix or the project's own marker); never changes or deletes
+  existing rows; never changes the schema without that plan's dated
+  approval; and removes its own test rows when the piece is done.
 - **Evidence:** `docs/testing/reports/<date>-<slug>-<step>.md`.
 - **Living docs:** `context/<area>.md` say how each area works today.
   A change that makes a line there or in this file false fixes that line
@@ -112,7 +121,14 @@ What Claude needs to do the whole job alone with `/drive`.
 <filled by /flow:setup: one line per item, "ready" with where it was found,
 or "missing" with what to do>
 
-- A test database separate from production:
+Each line says where it was checked: on the computer, in the cloud, or
+both. `/prepare` walks the owner through any line that is missing.
+
+- GitHub access: push and pull requests from the computer, and from
+  cloud sessions (the Claude GitHub App installed on the account or
+  organization that owns the repository):
+- A test database separate from production, reachable from every place
+  Claude runs (local env, cloud environment, preview deployments):
 - A way for the agent to log in without real credentials (test accounts):
 - A safe place to run the app (a local test server or preview deployments):
 - CI that runs tests, lint and build on every PR:

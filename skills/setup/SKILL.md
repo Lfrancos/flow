@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Copies the workflow commands (/resume, /align, /slice, /build, /verify, /review-loop, /ship, /drive, /wrap, /park) into the project so they also work in cloud sessions, finds the stack, commands, tests, base branch, CI, hosting, database and sensitive areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports in plain language what is missing for the autonomous level. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
+description: Prepare a repository for the flow workflow by reading the codebase instead of interviewing the owner. Copies the workflow commands (/resume, /align, /slice, /build, /verify, /review-loop, /ship, /drive, /wrap, /park, /prepare) into the project so they also work in cloud sessions, finds the stack, commands, tests, base branch, CI, hosting, database and sensitive areas, then writes the Workflow Adapter into AGENTS.md, the plans board, the decision log, the review triage log and first living docs, and reports in plain language what is missing for the autonomous level (GitHub access from the computer and the cloud, a development database, a test user, a safe place to run the app), which /prepare then sets up with the owner. Use when the user runs /flow:setup, asks to install or set up the workflow in a project, or when another flow skill finds no Workflow Adapter. Safe to run again; it updates what it wrote and keeps hand edits.
 ---
 
 # Setup
@@ -23,9 +23,15 @@ The templates are in `${CLAUDE_SKILL_DIR}/templates/`: `adapter.md`,
 
 - The folder is a git repository with at least one commit. If not, say so
   and stop: the workflow lives on branches and pull requests.
-- Note whether it has a GitHub remote and whether `gh` is installed and
-  logged in (`gh auth status`). Without them the skills still write plans
-  and commits, but cannot open PRs. Report it; do not stop.
+- GitHub access, checked, not assumed: the remote and the account or
+  organization that owns it; `gh` installed and logged in; the logged-in
+  user can push (`gh api repos/<owner>/<repo> --jq .permissions`, and
+  `git push --dry-run origin HEAD`). In a cloud session, whether the
+  session's GitHub access reaches this repository: a repository owned by
+  an organization or a second account needs the Claude GitHub App
+  installed there too. Without access the skills still write plans and
+  commits, but cannot open PRs or merge. Report each gap as a readiness
+  item (step 2.8) with the exact fix; do not stop.
 - The working tree: if it has uncommitted changes, leave them alone and
   say so. Setup stages only the files it writes.
 - If `AGENTS.md` already has a `## Workflow Adapter` section, this is a
@@ -73,6 +79,12 @@ with a command that prints the part before `=`).
 - Which database a local dev server would use. If the local env file
   points at production, or you cannot tell, write "not safe: assume
   production" for real-app checks. Never start the app to find out.
+- Whether a development database separate from the real one exists, and
+  whether every place Claude runs reaches it: the local env, the cloud
+  session's environment, preview deployments, CI. Compare hosts or
+  project ids by name, never by reading a key. Two places on the same
+  project are one database. Set the adapter's "Test database" line from
+  this; never write "own risk" here: only the owner can accept that.
 - Any existing test environment: a second env file, a seed script, test
   accounts, a test login route.
 
@@ -141,12 +153,14 @@ or leave it and say why.
    point the adapter's "Living docs" line at them instead of copying.
 8. **`docs/plans/drive-readiness.md`**, only when at least one
    readiness item is missing: a plan in the template's shape, status
-   `📋 Next — written by setup; next: align`, whose Current State lists
-   each missing item with what was found, and whose Overview says what
-   each one buys (the test database lets the agent try things without
-   touching real data, and so on). Add its row under Next. Leave
-   Decisions and Acceptance criteria for `align`: choosing where the
-   test copy of the data lives is the owner's decision.
+   `📋 Next — written by setup; next: /prepare`, whose Current State
+   lists each missing item with what was found and where (on the
+   computer, in the cloud), and whose Overview says what each one buys
+   (the test database lets the agent try things without touching real
+   data, GitHub access lets it publish without the owner pressing
+   anything, and so on). Add its row at the top of Now: until it is
+   closed, every other plan stops short of what it needs. The `prepare`
+   skill closes it with the owner, step by step.
 
 ## 3. Check and commit
 
@@ -169,7 +183,9 @@ One message, short:
   no tests, secrets committed to git). Facts only; fix nothing here.
 - **Letting Claude do the whole job (`/drive`)**: ready, or what is
   missing, each item in one everyday sentence that says what it is and
-  what it is for.
+  what it is for. When something is missing, say that Claude will walk
+  them through it, step by step, with `/prepare`, and that until then
+  Claude will not try to work on their real database: it asks first.
 - **How publishing works here**: one sentence on what happens when a
   change is merged (for example "it goes live for your users within
   minutes"), and that Claude merges once its checks pass unless the plan
@@ -208,8 +224,10 @@ GitHub to press a button.
    That is the only case in which they go to GitHub.
 
 Then one short message: it is saved, the commands are ready here and in
-the cloud, and the next thing to do is open a new chat and type
-`/resume`. If the adapter says a merge puts the site live, add that this
+the cloud, and the next thing to do. When a readiness item is missing,
+that is `/prepare` (in this chat or a new one): Claude sets up with them
+what is missing, doing itself everything it can. Otherwise, open a new
+chat and type `/resume`. If the adapter says a merge puts the site live, add that this
 change only added documents, so nothing the users see has changed.
 
 If the owner asks for changes instead of accepting, make them on the
