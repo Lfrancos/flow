@@ -31,11 +31,45 @@ the piece with one plain-language notification.
    and the newest copy of each Now plan and of the board. A park made on
    a branch may not be on the base branch yet.
 
-If the adapter's "Real-app checks" line says no safe place to run the
-app exists, say so before starting, in plain words: every phase with
-something to check on screen will stop at verify and wait for the
-owner. Offer the readiness plan setup wrote, and go on only if he says
-so or the next phase needs no running app.
+## 0b. Pre-flight: check before starting, never fail halfway
+
+The owner is in the chat now; in an hour they will not be. Everything
+the run will need from them is asked here, once, before the first step.
+Check, do not trust the adapter's lines:
+
+1. **GitHub.** From this session: `git push --dry-run origin HEAD`
+   works and `gh api repos/<owner>/<repo> --jq .permissions.push` is
+   true. In a cloud session, a refusal that names the GitHub App or an
+   organization means the app is not installed on the account that owns
+   the repository.
+2. **The database.** The adapter's "Test database" line, checked
+   against this session: the development database's settings exist here
+   (the env names are present, and the non-secret part, the URL's host
+   or project id, differs from production's; keys and passwords are
+   never read).
+3. **A test user and a safe place to run the app**, as the adapter's
+   "Real-app checks" line names them, when the plan's phases have
+   something to check on screen.
+
+When all hold, say so in one line and go on. When one fails, do not
+start the steps and find out later. Tell the owner in plain words what
+is missing and what it stops, then one question with the option picker:
+
+- **Set it up now with me (recommended).** Run the `prepare` skill for
+  the missing items, in this chat, then come back to step 1.
+- **Use my project's real database, at my own risk.** Only for a
+  missing test database. Say once what could go wrong (test rows their
+  users might see, real data damaged by a mistake) and what Claude does
+  to avoid it (the adapter's "Test database" rules). On a yes, write the
+  dated line in the owner's words into the adapter's "Test database"
+  line, commit it with the plan notes of step 2, and go on.
+- **Go on without it.** Drive runs the phases that do not need the
+  missing item and stops each other one before it, saying why. Without
+  GitHub access nothing can be published: the run builds and verifies
+  on local branches only.
+
+An earlier "own risk" line in the adapter is the owner's standing
+answer: do not ask again. Its rules still hold in every step.
 
 ## 1. Pick the piece
 
@@ -178,7 +212,8 @@ Then, in a chat the owner started, run `/wrap`.
 
 - Drive never edits code and never skips a gate.
 - Drive writes only the plan notes of step 2, the stuck lines of step
-  3, and what `park` writes.
+  3, the owner's "own risk" line of step 0b, and what `park` and
+  `prepare` write.
 - A product question is never answered here. It parks the piece and the
   run stops.
 - When the owner joins the chat mid-run and asks for something, finish

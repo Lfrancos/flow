@@ -29,9 +29,17 @@ URL, which database it uses and how to log in.
   database, or a preview deployment): start it or find it as the adapter
   says and wait until the page answers. For a deployment, check it
   serves the code under test before using it.
+- **The adapter's "Test database" line says the owner accepted the real
+  database at their own risk** (a dated line in their words): use it
+  under that line's rules. Mark every row you add as a test, change and
+  delete nothing that was there, and remove your own test rows at the
+  end of the run. Name it in the report: "real database, own risk
+  accepted <date>".
 - **The adapter says "not available"**, or the only way to run the app
-  would use production data: do not improvise another environment. Never
-  point at production, never invent credentials. A criterion that needs
+  would use production data and no such dated line exists: do not
+  improvise another environment. Never point at production, never
+  invent credentials. In a chat with the owner, offer the `prepare`
+  skill's step 3 choice instead of failing. A criterion that needs
   no running app (a command's output, a generated file, a library
   function called from a script) can still be checked. Every other
   criterion is BLOCKED, with the reason and the exact steps that would

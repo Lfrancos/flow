@@ -127,7 +127,9 @@ creates. Refactoring for cleanliness belongs to the review step.
   question if ..." means the work is not done. Read the code, or try it
   in the adapter's real-app environment, until the "if" has an answer. A
   try there may read data and add test data. A try that deletes or
-  rewrites data is a standing stop, so park instead.
+  rewrites data is a standing stop, so park instead. When that
+  environment is the real database at the owner's own risk, follow the
+  adapter's "Test database" rules to the letter.
 - Follow the project's rules in `AGENTS.md`.
 
 ## 5. Docs in the same commit
