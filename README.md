@@ -16,8 +16,10 @@ No necesitas saber programar para usarlo.
    encima de una foto de tu aplicación, pegar un boceto hecho a mano, o
    pedirle a Claude que la dibuje y corregirlo hasta que sea esa.
    Al final Claude te cuenta lo que entendió y te muestra un dibujo de
-   lo que se está imaginando: la pantalla terminada, o un diagrama del
-   proceso si es algo que no se ve. Si tú te imaginabas otra cosa, lo
+   lo que se está imaginando: "voy a poner esta tarjeta aquí, cambiar
+   esta página y crear esta otra", con un dibujo por cada pantalla que
+   toca (uno solo si es una sola), o un diagrama del proceso si es algo
+   que no se ve. Si tú te imaginabas otra cosa, lo
    corriges sobre el dibujo hasta que sea eso.
 2. **Un plan escrito.** Claude deja por escrito lo que acordaron: qué se
    construye, qué queda por fuera, y cómo se va a comprobar que funciona.

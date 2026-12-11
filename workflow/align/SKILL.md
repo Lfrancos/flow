@@ -137,9 +137,16 @@ The playback has two parts, in one message:
    draw it, even when the owner already gave images (then draw the
    result with those changes in place), and even when the piece is not a
    screen:
-   - **Something people see:** a mockup of the screen or screens, with
+   - **Something people see:** one mockup per screen, page or piece the
+     work touches, as many as it really needs and no more: one picture
+     when one screen changes, several when it spans several. Each with
      the real labels, buttons and example data from the interview, in the
      product's look where the code shows it (its colours, fonts, layout).
+     Open with the map, in plain words: "I'll add this card here, change
+     this page there, and create this new page", then one picture per
+     item, in that order, each titled with where it lives in the app. A
+     piece that touches three pages and shows one leaves two pages to
+     guesswork: draw them all.
    - **Something that happens behind the scenes** (an automation, a
      notification, a rule): a simple diagram of the flow, who does what,
      what triggers it, what each person receives, one example walked
@@ -158,10 +165,11 @@ the correction opens, and show the new version. Two or three rounds are
 normal. A correction that changes a decision updates `## Decisions` at
 once. The interview ends only when the owner confirms both.
 
-Save the approved picture as `docs/plans/assets/<slug>/understood.<ext>`
-(keep earlier rounds as `understood-v1`, `-v2`...) and put it first in
-the plan's `## The picture`, marked "approved by <owner> on <date>". It
-is the image build, verify and ship compare against.
+Save each approved picture as
+`docs/plans/assets/<slug>/understood-<screen>.<ext>` (keep earlier rounds
+as `-v1`, `-v2`...) and put them first in the plan's `## The picture`,
+one line each saying which screen it shows, marked "approved by <owner>
+on <date>". They are the images build, verify and ship compare against.
 
 ## 4. Write the plan
 
@@ -177,7 +185,8 @@ section.
   rules.
 - **Implementation Plan**: leave the line "To be sliced." The slice step
   fills it.
-- **The picture**: the approved "what I'm imagining" picture first, then
+- **The picture**: the approved "what I'm imagining" pictures first, one
+  per screen, then
   the other saved images, one line each. "None" only when the owner
   explicitly asked for words only.
 - **Owner checks**: "Before it goes live" and "After it is live", short.

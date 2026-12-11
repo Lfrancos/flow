@@ -95,7 +95,7 @@ What exists today, with file paths, and the gap. Facts found in the code, not as
 - … (what looks related but is out, with a one-line reason)
 
 ## The picture
-First, the picture Claude drew at the end of the interview of what it understood ("what I'm imagining": a mockup for a screen, a flow diagram for work behind the scenes), approved by the owner, with the date. Then the images he gave or approved during the interview (a screenshot he drew on, a sketch, a reference), each as a link to a file in `docs/plans/assets/<slug>/` with one line saying what it shows. "None: words only, at the owner's request" when that is true.
+First, the pictures Claude drew at the end of the interview of what it understood ("what I'm imagining": one mockup per screen or page the piece touches, or a flow diagram for work behind the scenes), approved by the owner, with the date. Then the images he gave or approved during the interview (a screenshot he drew on, a sketch, a reference), each as a link to a file in `docs/plans/assets/<slug>/` with one line saying what it shows. "None: words only, at the owner's request" when that is true.
 
 ## Decisions (YYYY-MM-DD, <owner>)
 1. **<decision>.** <the answer, the owner's words in quotes when exact>. Why: <the reason>. (A decision added after the interview starts with its date.)
