@@ -81,8 +81,8 @@ with a command that prints the part before `=`).
   production" for real-app checks. Never start the app to find out.
 - Whether a development database separate from the real one exists, and
   whether every place Claude runs reaches it: the local env, the cloud
-  session's environment, preview deployments, CI. Compare hosts or
-  project ids by name, never by reading a key. Two places on the same
+  session's environment, preview deployments, CI. Compare only the
+  non-secret part (a URL's host, a project id), never a key or password. Two places on the same
   project are one database. Set the adapter's "Test database" line from
   this; never write "own risk" here: only the owner can accept that.
 - Any existing test environment: a second env file, a seed script, test

@@ -48,8 +48,9 @@ item yourself; the adapter's line is a claim, the check is the fact.
 - Where each place Claude runs gets its database settings from: the
   local env file (names only, never values), the cloud session's
   environment, preview deployments (the hosting's env variables for
-  "Preview"), and CI secrets. Compare the host or project id, never the
-  key: two places pointing at the same project are one database.
+  "Preview"), and CI secrets. Compare only the non-secret part, the
+  URL's host or the project id, never a key or password: two places
+  pointing at the same project are one database.
 - Never print, copy or open a secret value. Read names; compare hosts.
 
 **3. A test user** to log in with, that is not the owner's own account.
