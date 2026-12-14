@@ -1,6 +1,6 @@
 ---
 name: prepare
-description: Walk the owner, step by step, through everything Claude needs to work alone - GitHub access from every place Claude runs (the computer, the cloud, a second GitHub account or organization that owns the repository), a development database separate from the real one, a test user, and a safe place to run the app. Claude does every step it can do itself and asks the owner only for what needs their hands (creating an account, pressing "install", pasting a key where Claude cannot see it), checking after each step that it worked. Use when the user runs /prepare, when setup or drive finds a readiness item missing, when a step fails for lack of access, or when the owner says "help me set up the test database" or "Claude can't reach my repository".
+description: Walk the owner, step by step, through everything Claude needs to work alone - GitHub access from every place Claude runs (the computer, the cloud, a second GitHub account or organization that owns the repository), a development database separate from the real one, a test user, a safe place to run the app, and a production approval gate so changes to the real database's structure need only the owner's go from his phone. Claude does every step it can do itself and asks the owner only for what needs their hands (creating an account, pressing "install", pasting a key where Claude cannot see it), checking after each step that it worked. Use when the user runs /prepare, when setup or drive finds a readiness item missing, when a step fails for lack of access, or when the owner says "help me set up the test database" or "Claude can't reach my repository".
 ---
 
 # Prepare
@@ -58,6 +58,24 @@ item yourself; the adapter's line is a claim, the check is the fact.
 **4. A safe place to run the app**: a local dev server on the
 development database, or preview deployments that use it.
 
+**5. A production approval gate**, when the product changes its
+database's structure (migrations, a schema push) and nothing applies
+those changes on production when a pull request merges. Without one,
+every such change stops until the owner runs a command on his computer.
+The gate is a CI job that Claude starts after the owner approves: a
+GitHub Actions workflow whose applying job runs in an environment that
+accepts the base branch only and holds the only copy of a production
+key, for a database user that can change data but not administer the
+database. Only the base branch's code runs; from the piece's branch it
+takes the schema or migration files alone, at a pinned commit. Where
+the plan offers required reviewers on environments (public
+repositories, or GitHub Enterprise for private ones), the owner is the
+reviewer and GitHub waits for his tap; otherwise his written "go" in
+the chat is the approval, and Claude never starts it without one. Its first job, with no key, refuses a change
+that removes or rewrites anything and shows what will change. Ready
+when the adapter's "Production approval gate" line names it and the
+environment exists.
+
 Write down, for each item: ready (with the proof), missing, or "ready
 here but not in the cloud" (or the other way round).
 
@@ -66,7 +84,7 @@ here but not in the cloud" (or the other way round).
 One short message: what is ready, what is missing, and for each missing
 item one sentence on what it is for. Then the plan: the order you will
 go in (access first, then the database, then the test user, then the
-place to run the app), and how many steps need their hands.
+place to run the app, then the production approval gate), and how many steps need their hands.
 
 If everything is ready, say so, update the adapter lines (step 4), and
 stop.
@@ -136,6 +154,54 @@ where the login lives (an env name, never the value in a file).
 **A safe place to run the app.** The local dev server pointed at the
 development database, or preview deployments with Preview env
 variables. Claude records how to start it and its URL.
+
+**A production approval gate.** Claude writes the workflow, its checks
+and their tests, and publishes them in a pull request the owner says
+"merge" to. A workflow can be started only once it is on the base
+branch, so this pull request merges before the first change that needs
+it. The workflow must hold all of these; each one closed a real hole
+the first time (Juggle, D-097):
+
+- **Only the base branch's code runs.** Check out the base branch for
+  the workflow, the package files and the checks. From the piece's
+  branch take the schema or migration files alone. Running the branch's
+  code would let a branch install scripts or weaken the check it is
+  judged by, with the production key in reach.
+- **Pin the commit.** The first job resolves the branch's newest commit,
+  shows it in the run's summary, and the applying job uses that commit.
+  Otherwise a push made while the owner decides is applied unseen.
+- **Refuse any ref but the base branch**, in the workflow itself, and
+  limit the environment to it (deployment branches), so an edited copy
+  of the workflow on another branch cannot reach the key.
+- **The key reaches only the steps that need it**: set it on those
+  steps, never on the job, so installing packages never sees it.
+- **The check compares storage, not only names and types.** It refuses
+  a removed table or field, a changed type (optional to required, list
+  to single), and a changed mapping to where data is stored (Prisma's
+  `@map`, `@@map`, `@db.*`; a migration that renames or drops). A block
+  it cannot read refuses the whole change instead of being skipped.
+- **Never an option that accepts data loss**, so the tool stops instead
+  of dropping anything; and a check that the key names the production
+  database and nothing else.
+- **The reason shows as plain text** (a code fence in the summary), with
+  the owner's go quoted.
+
+The owner, once, one screen at a time (ask for a screenshot when a step
+does not match what he sees):
+1. In the database service, a new user that can read and write the
+   production database only. Never the owner's admin user, never the
+   development database's user.
+2. In GitHub, Settings → Environments → New environment: deployment
+   branches limited to the base branch, and the production key as an
+   environment secret. **Required reviewers** appears only on public
+   repositories or GitHub Enterprise; on a private repository without
+   it the page shows no such section, and that is expected: his
+   written "go" is the approval.
+3. Claude merges the gate's pull request on his go, then checks it on
+   the first real change and tells him the result.
+
+From then on each change asks him for one "go" (or one tap where GitHub
+offers it), with what it adds and why, and never his computer.
 
 ## 3. When the owner does not want a separate database
 

@@ -62,6 +62,11 @@ not found in the code: check it. -->
 - **What a merge does here:** <for example "merging into `main` puts the
   change live for every user within minutes", or "nothing is deployed
   automatically">.
+- **Production approval gate:** <how a change to the real database's
+  structure reaches production without the owner's computer: for example
+  "the `Production schema push` GitHub workflow; Claude starts it on the
+  owner's written go, environment `production-database`, master only";
+  or "none: `/prepare` can set one up">.
 - **Production check:** <how to tell the live site is healthy after a
   merge: the deployment to watch and a URL that must answer; or "none">.
 - **Questions to the owner:** only where the answer changes something
@@ -132,3 +137,5 @@ both. `/prepare` walks the owner through any line that is missing.
 - A way for the agent to log in without real credentials (test accounts):
 - A safe place to run the app (a local test server or preview deployments):
 - CI that runs tests, lint and build on every PR:
+- A production approval gate, if the product changes its database's
+  structure (Claude starts it once the owner approves from his phone):

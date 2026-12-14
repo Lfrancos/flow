@@ -43,6 +43,14 @@ A PR that is finished and waits only for the owner's go-ahead or his
 look before it goes live is not parked. Ship leaves it ready, and
 `/resume` lists it under PRs waiting with what he needs to do.
 
+Every owner step is written so the owner can do it from his phone: one
+answer, one tap (an approval in GitHub, a button in a service), or a key
+pasted where Claude never sees it. A step that needs his computer every
+time, such as a command against the real database, is a gap in the
+workflow, not an owner step: write in the Open question what would
+remove it (usually a production approval gate, which `/prepare` sets up)
+and recommend it.
+
 ## 1. Write it in the plan
 
 Use the newest copy of the plan: the one on the piece's branch.
