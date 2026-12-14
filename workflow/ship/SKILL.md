@@ -27,8 +27,15 @@ Three things, and nothing else:
    production approval gate, tell the owner in plain words what it adds
    and why, and start it for the PR's branch once he approves (his tap
    in GitHub where the gate has required reviewers, otherwise his
-   written "go", quoted in the run). Go on once the run has passed. Without a gate, say once that `/prepare` can set
-   one up so this never needs his computer again.
+   written "go", quoted in the run). Go on once the run has passed,
+   after reading its log for the database it named and what it
+   changed, and tell the owner both in one line. Without a gate, say
+   once that `/prepare` can set one up so this never needs his
+   computer again.
+   When two open pull requests each add an entry at the bottom of an
+   append-only log (decisions, triage) and one merges first, merging
+   the base into the other conflicts there: keep both entries, the
+   lower-numbered one first, and change neither.
 3. **No go-ahead yet.** The go-ahead is the plan's `**Merge:**` line
    granting it, or the owner saying "merge" (in any words) in the chat.
 
