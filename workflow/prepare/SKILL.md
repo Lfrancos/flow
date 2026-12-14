@@ -1,6 +1,6 @@
 ---
 name: prepare
-description: Walk the owner, step by step, through everything Claude needs to work alone - GitHub access from every place Claude runs (the computer, the cloud, a second GitHub account or organization that owns the repository), a development database separate from the real one, a test user, and a safe place to run the app. Claude does every step it can do itself and asks the owner only for what needs their hands (creating an account, pressing "install", pasting a key where Claude cannot see it), checking after each step that it worked. Use when the user runs /prepare, when setup or drive finds a readiness item missing, when a step fails for lack of access, or when the owner says "help me set up the test database" or "Claude can't reach my repository".
+description: Walk the owner, step by step, through everything Claude needs to work alone - GitHub access from every place Claude runs (the computer, the cloud, a second GitHub account or organization that owns the repository), a development database separate from the real one, a test user, a safe place to run the app, and a production approval gate so changes to the real database's structure need only the owner's tap. Claude does every step it can do itself and asks the owner only for what needs their hands (creating an account, pressing "install", pasting a key where Claude cannot see it), checking after each step that it worked. Use when the user runs /prepare, when setup or drive finds a readiness item missing, when a step fails for lack of access, or when the owner says "help me set up the test database" or "Claude can't reach my repository".
 ---
 
 # Prepare
@@ -58,6 +58,19 @@ item yourself; the adapter's line is a claim, the check is the fact.
 **4. A safe place to run the app**: a local dev server on the
 development database, or preview deployments that use it.
 
+**5. A production approval gate**, when the product changes its
+database's structure (migrations, a schema push) and nothing applies
+those changes on production when a pull request merges. Without one,
+every such change stops until the owner runs a command on his computer.
+The gate is a CI job that Claude starts and that waits for the owner's
+approval: a GitHub Actions workflow whose applying job runs in an
+environment with the owner as required reviewer, holding the only copy
+of a production key for a database user that can change data but not
+administer the database. Its first job, with no key, refuses a change
+that removes or rewrites anything and shows what will change. Ready
+when the adapter's "Production approval gate" line names it and the
+environment exists.
+
 Write down, for each item: ready (with the proof), missing, or "ready
 here but not in the cloud" (or the other way round).
 
@@ -66,7 +79,7 @@ here but not in the cloud" (or the other way round).
 One short message: what is ready, what is missing, and for each missing
 item one sentence on what it is for. Then the plan: the order you will
 go in (access first, then the database, then the test user, then the
-place to run the app), and how many steps need their hands.
+place to run the app, then the production approval gate), and how many steps need their hands.
 
 If everything is ready, say so, update the adapter lines (step 4), and
 stop.
@@ -136,6 +149,17 @@ where the login lives (an env name, never the value in a file).
 **A safe place to run the app.** The local dev server pointed at the
 development database, or preview deployments with Preview env
 variables. Claude records how to start it and its URL.
+
+**A production approval gate.** Claude writes the workflow, its checks
+(the change only adds; the key points at the production database and
+nothing else; never an option that accepts data loss) and their tests,
+and publishes them in a pull request the owner says "merge" to. The
+owner, once, at a computer: creates the restricted database user in the
+database service, creates the GitHub environment (Settings →
+Environments, himself as required reviewer) and pastes the production
+key there as an environment secret. From then on each change asks him
+for one tap in the GitHub app, with what it adds and why in the run's
+summary.
 
 ## 3. When the owner does not want a separate database
 

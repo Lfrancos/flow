@@ -21,6 +21,13 @@ Three things, and nothing else:
    unanswered parked question, or a "Before it goes live" check the plan
    names. Say in plain words what it is, why Claude cannot do it for
    him, and exactly what he does. When he says it is done, go on.
+   A change to the real database's structure (a new table, column or
+   index that a migration or a schema push must apply on production) is
+   not a command for the owner to run: when the adapter names a
+   production approval gate, start it for the PR's branch with a reason
+   in plain words, tell the owner it waits for his tap, and go on once
+   the run has passed. Without a gate, say once that `/prepare` can set
+   one up so this never needs his computer again.
 3. **No go-ahead yet.** The go-ahead is the plan's `**Merge:**` line
    granting it, or the owner saying "merge" (in any words) in the chat.
 

@@ -57,7 +57,22 @@ Solo tres cosas:
 2. **Falta algo que solo tú puedes hacer o ver.** Por ejemplo, una clave
    que solo tú tienes, un pago real que hay que probar, o un diseño que
    solo tú puedes juzgar. Claude te dice qué es, por qué no puede hacerlo
-   él y qué tienes que hacer exactamente.
+   él y qué tienes que hacer exactamente. Siempre algo que puedes hacer
+   desde el celular: responder, aprobar con un toque o pegar una clave.
+
+### Cambios en tu base de datos real, aprobados desde el celular
+
+Cuando una parte nueva necesita cambiar la estructura de tu base de
+datos real (por ejemplo, una tabla nueva), Claude no te pide que
+corras nada en tu computador. Lanza el cambio en GitHub y GitHub te
+manda un aviso: "¿Apruebas?". Ahí ves qué se agrega y por qué, y
+tocas **Aprobar** o **Rechazar**. Claude revisa que haya funcionado y
+sigue.
+
+Ese botón protege tus datos solo: rechaza cualquier cambio que borre o
+cambie lo que ya existe, y la clave que usa no puede borrar la base de
+datos. La clave la guardas tú una sola vez en GitHub, donde Claude no
+la ve. `/prepare` te guía para montarlo.
 3. **Todavía no hay luz verde.** La luz verde queda acordada en la
    entrevista. También puedes darla en cualquier momento escribiendo
    "publícalo" o "merge".
@@ -156,7 +171,7 @@ otra cosa. Te la muestra la próxima vez que escribas `/resume`.
 
 ## Qué necesita `/drive` para funcionar bien
 
-Para trabajar solo y sin riesgo, Claude necesita cuatro cosas:
+Para trabajar solo y sin riesgo, Claude necesita estas cosas:
 
 - **Acceso a tu proyecto en GitHub**, desde tu computador y desde la
   nube. Si tu proyecto está en la cuenta de tu empresa o en una segunda
@@ -166,6 +181,8 @@ Para trabajar solo y sin riesgo, Claude necesita cuatro cosas:
 - **Un usuario de prueba**, para entrar a tu aplicación sin usar tu
   contraseña.
 - **Un lugar seguro donde abrir la aplicación.**
+- **Un botón de aprobación para tu base de datos real**, si tu producto
+  cambia su estructura. Así esos cambios no esperan tu computador.
 
 `/flow:setup` revisa cuáles ya tienes. Para las que falten escribe
 `/prepare`: Claude hace él mismo todo lo que puede, y a ti solo te pide
