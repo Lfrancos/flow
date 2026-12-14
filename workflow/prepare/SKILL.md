@@ -62,11 +62,16 @@ development database, or preview deployments that use it.
 database's structure (migrations, a schema push) and nothing applies
 those changes on production when a pull request merges. Without one,
 every such change stops until the owner runs a command on his computer.
-The gate is a CI job that Claude starts and that waits for the owner's
-approval: a GitHub Actions workflow whose applying job runs in an
-environment with the owner as required reviewer, holding the only copy
-of a production key for a database user that can change data but not
-administer the database. Its first job, with no key, refuses a change
+The gate is a CI job that Claude starts after the owner approves: a
+GitHub Actions workflow whose applying job runs in an environment that
+accepts the base branch only and holds the only copy of a production
+key, for a database user that can change data but not administer the
+database. Only the base branch's code runs; from the piece's branch it
+takes the schema or migration files alone, at a pinned commit. Where
+the plan offers required reviewers on environments (public
+repositories, or GitHub Enterprise for private ones), the owner is the
+reviewer and GitHub waits for his tap; otherwise his written "go" in
+the chat is the approval, and Claude never starts it without one. Its first job, with no key, refuses a change
 that removes or rewrites anything and shows what will change. Ready
 when the adapter's "Production approval gate" line names it and the
 environment exists.
@@ -154,12 +159,12 @@ variables. Claude records how to start it and its URL.
 (the change only adds; the key points at the production database and
 nothing else; never an option that accepts data loss) and their tests,
 and publishes them in a pull request the owner says "merge" to. The
-owner, once, at a computer: creates the restricted database user in the
-database service, creates the GitHub environment (Settings →
-Environments, himself as required reviewer) and pastes the production
-key there as an environment secret. From then on each change asks him
-for one tap in the GitHub app, with what it adds and why in the run's
-summary.
+owner, once: creates the restricted database user in the database
+service, creates the GitHub environment (Settings → Environments,
+deployment branches limited to the base branch, himself as required
+reviewer if the page offers it) and pastes the production key there as
+an environment secret. From then on each change asks him for one "go"
+or one tap, with what it adds and why.
 
 ## 3. When the owner does not want a separate database
 

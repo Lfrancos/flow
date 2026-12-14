@@ -64,10 +64,11 @@ Solo tres cosas:
 
 Cuando una parte nueva necesita cambiar la estructura de tu base de
 datos real (por ejemplo, una tabla nueva), Claude no te pide que
-corras nada en tu computador. Lanza el cambio en GitHub y GitHub te
-manda un aviso: "¿Apruebas?". Ahí ves qué se agrega y por qué, y
-tocas **Aprobar** o **Rechazar**. Claude revisa que haya funcionado y
-sigue.
+corras nada en tu computador. Te cuenta qué se agrega y por qué, y tú
+respondes "dale" desde el celular. Con eso Claude lanza el cambio en
+GitHub, revisa que haya funcionado y sigue. Si tu plan de GitHub lo
+permite, en vez de escribir "dale" tocas **Aprobar** en la app de
+GitHub.
 
 Ese botón protege tus datos solo: rechaza cualquier cambio que borre o
 cambie lo que ya existe, y la clave que usa no puede borrar la base de
