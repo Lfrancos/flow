@@ -6,7 +6,7 @@ description: Cut an aligned plan into phases that each fit one fresh session, ca
 # Slice
 
 The second step of the workflow: align → **slice** → build → verify →
-review → ship. The align step left a plan with decisions, acceptance
+review → tester → ship. The align step left a plan with decisions, acceptance
 criteria and test seams. This step turns it into phases a build session
 can pick up cold, one at a time. The phases live in the plan file, not in
 an issue tracker.
@@ -53,6 +53,24 @@ Each phase is a **vertical slice**:
 - It names what blocks it: earlier phases, an owner step, or "nothing".
 - Each criterion it satisfies must fail at the commit the phase starts
   from. If one already passes, the phase or the criterion is wrong.
+- It has a **size**, `small` or `full`, which decides the steps it runs.
+  A full phase runs build, verify, the review loop, the tester and ship.
+  A small phase skips verify, and the tester is its real-app check. A
+  phase is small only when all of these hold; any doubt makes it full:
+  - it changes no data model and adds no route, endpoint, server action
+    or scheduled job;
+  - it changes nothing about who can see or do what;
+  - it touches no sensitive area the adapter lists, nothing the merge
+    rule reserves for the owner, and no money or time arithmetic;
+  - it satisfies at most three criteria, and its code change should stay
+    under about 150 lines outside tests.
+
+Do not cut finer than the work needs. Every phase pays a fixed cost
+whatever its size: a PR, a full CI run, a review round, a tester run, a
+production build and the wait for its check. Two changes to the same
+screen that share their criteria and their risk are one phase. In a
+low-risk area (layout, copy, styling) prefer one larger phase to several
+small ones, as long as it still fits one session and one demo.
 
 A **wide refactor** (one mechanical change that breaks many call sites)
 is the exception: sequence it expand → migrate in batches → contract, each
@@ -62,13 +80,14 @@ Keep within the plan. A phase must not decide anything the plan left to
 the owner. If slicing reveals such a decision, it is a product question:
 write the phases anyway, mark the phase it blocks, and park that phase
 with the `park` skill. Phases before it can still be built, and the
-plan's next step stays the first of them.
+plan's next step stays the first of them (the `park` skill says how).
 
 ## 3. Decide the list
 
 The phase list is the agent's choice: no approval round. Check it once
 against the rules in step 2 (every criterion in exactly one phase, each
-phase demoable and one session long, blockers named), then write it. The
+phase demoable and one session long, blockers named, a size on each, no
+phase cut finer than it needs), then write it. The
 owner can change it afterwards, and his change is a dated decision in the
 plan.
 
@@ -80,6 +99,7 @@ the template's shape:
 ```markdown
 ### Phase N: <name>
 Blocked by: <phase, owner step, or nothing>.
+Size: <small | full> (<the reason, in a few words>).
 Demo: <what can be shown when it is done>.
 - <what it delivers, from the user's side; files only when they encode a decision>
 - Satisfies AC-n.

@@ -23,6 +23,7 @@ not found in the code: check it. -->
 - **Branches and commits:** `feat/<slug>` or `fix/<slug>` from the base
   branch; one commit per phase; a plan alone goes on `docs/<slug>`.
   Commit style: <what the git history uses, for example conventional commits>.
+  Commit trailer: <lines every commit ends with, or "none">.
 - **Commands:**
   - Install: `<command>`
   - Tests: `<command>` (single file: `<command>`)
@@ -46,6 +47,27 @@ not found in the code: check it. -->
   existing rows; never changes the schema without that plan's dated
   approval; and removes its own test rows when the piece is done.
 - **Evidence:** `docs/testing/reports/<date>-<slug>-<step>.md`.
+- **Previews:** <how a preview deployment of a branch is built and
+  found, for example "every push builds one; its URL is in the hosting
+  check on the PR's head commit", or "only for a commit whose first line
+  contains `[preview]`: when none serves the head's code, Claude pushes
+  one empty commit `chore(preview): build the preview for <step>
+  [preview]`", or "none">.
+- **CI:** <what runs on a PR and the check a merge waits for; whether a
+  draft PR runs nothing (then ship marks the PR ready before waiting);
+  what runs on a change to docs only; or "none: the local runs stand
+  in">.
+- **Automated review:** <a bot that reviews a PR once when it is marked
+  ready, triaged once with the review loop's rules; or "none">.
+- **Tester:** <"the `tester` agent (`.claude/agents/tester.md`), after
+  the review loop", or "none: verify runs again after a review fix">.
+- **Design rules:** <the file every visual change follows, or "none">.
+- **Branch scan:** <the command `/resume` runs, or "the bundled
+  script">.
+- **Deleting merged branches:** <how branches the base already has are
+  deleted on the owner's yes, for example "the `Delete merged branches`
+  workflow, which Claude starts", or "the owner runs the command
+  `/resume` gives">.
 - **Living docs:** `context/<area>.md` say how each area works today.
   A change that makes a line there or in this file false fixes that line
   in the same PR.
@@ -68,7 +90,17 @@ not found in the code: check it. -->
   owner's written go, environment `production-database`, master only";
   or "none: `/prepare` can set one up">.
 - **Production check:** <how to tell the live site is healthy after a
-  merge: the deployment to watch and a URL that must answer; or "none">.
+  merge: the deployment to watch and a URL that must answer, for Vercel
+  the team and project ids the `ship` skill's check reads; or "none">.
+- **Undo after a broken merge:** <"a revert PR", or "instant rollback
+  through the <hosting> tools, then a revert PR">.
+- **Small fixes:** <when a fix asked for in a chat, with no plan,
+  merges without the owner: for example "CI green on the final commit,
+  a test for the change, and a preview check; never in a sensitive
+  area"; or "its PR waits for the owner's go">.
+- **Unattended runs:** <"none: `/drive` starts only from a chat with
+  the owner", or the wake-up check command, the claim command, and what
+  must be done before an unattended run may take a piece>.
 - **Questions to the owner:** only where the answer changes something
   and the owner can judge it: what users see, a business rule, money,
   risk to real data, a sensitive area, a look before something goes
@@ -84,9 +116,12 @@ build it, and whether Claude may merge it alone or the owner looks
 first. The answer is a dated Decision in the plan. Nothing here is built
 without that Decision, and nobody is asked a second time at the merge.
 
-<one line per area found, with its paths and why it is sensitive: for example
-authentication, payments, email sending, webhooks, the database schema,
-scheduled jobs, secrets>
+<one line per area found, with its paths, why it is sensitive, and its
+tier: Claude builds and merges it alone (for example a schema change
+that only adds); Claude builds it with the owner's dated approval and
+merges it; or Claude builds it with that approval and the PR waits for
+the owner's go. For example authentication, payments, email sending,
+webhooks, the database schema, scheduled jobs, secrets>
 
 ### What the agent decides alone, and where it stops
 

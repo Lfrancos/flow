@@ -68,7 +68,7 @@ already answers:
 4. The decisions the work forces (rules, permissions, failure behaviour,
    where it sits relative to other work on the board).
 5. Additions to the standing "decides alone" and "stops" lists for this
-   piece. Never remove a standing stop.
+   piece. Never remove a standing stop or a merge wait.
 6. Sensitive areas. Work out from the files the piece will touch
    whether it enters a sensitive area the adapter lists. If it does, ask
    once, in plain words: what will be touched ("how people pay"), what
@@ -76,7 +76,11 @@ already answers:
    do to avoid it, and whether Claude may build it. Record a yes as a
    dated Decision in the owner's words: build accepts nothing else as
    approval. On a no, that part goes to Non-Goals, or the plan is
-   re-scoped around it.
+   re-scoped around it. An area the adapter lets Claude build and merge
+   alone (for example a schema change that only adds) needs no
+   question. For an area whose merge the adapter always reserves for
+   the owner, ask only whether Claude may build it, and write in the
+   plan that its PR waits for his go, and why.
 7. What only the owner can do or see. Ask what must happen before this
    goes live that Claude cannot do for him: a key or account only he
    has, a real payment, a look only he can judge (a design, a text his

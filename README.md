@@ -26,7 +26,8 @@ No necesitas saber programar para usarlo.
 3. **Claude construye, por partes.** Cada parte se prueba en tu
    aplicación antes de pasar a la siguiente.
 4. **Claude te muestra que funciona.** Con fotos del antes y el después,
-   y una explicación corta de qué revisó.
+   y una explicación corta de qué revisó. Además, un probador que no vio
+   cómo se construyó intenta romperlo en tu aplicación antes de publicar.
 5. **Claude lo publica.** No te pide permiso para cosas técnicas que no
    tienes por qué entender. Revisar que el código esté bien es trabajo de
    él.
@@ -100,6 +101,12 @@ Abre tu proyecto en Claude Code y pega este mensaje:
 Claude hace la instalación. Si te pide permiso para ejecutar un comando,
 acepta. Después cierra ese chat y abre uno nuevo.
 
+Si trabajas desde la nube (claude.ai/code o el celular), donde los
+plugins no se instalan, pega esto en su lugar:
+
+> Clona github.com/Lfrancos/flow en una carpeta temporal y sigue las
+> instrucciones de su skills/setup/SKILL.md para preparar este proyecto.
+
 <details>
 <summary>Si prefieres escribir los comandos tú</summary>
 
@@ -158,6 +165,7 @@ Un chat hace un solo paso y termina con `/wrap`.
 | `/build` | Construye una parte y toma la foto del "antes" |
 | `/verify` | La prueba en tu aplicación y toma la foto del "después" |
 | `/review-loop` | Revisa su propio trabajo y corrige los errores |
+| (el probador) | Otro Claude, que no vio cómo se construyó, prueba la parte en tu aplicación e intenta romperla |
 | `/ship` | Confirma que todo pasó, te muestra el antes y el después, y lo publica |
 | `/wrap` | Guarda lo que hizo en el chat |
 | `/prepare` | Te acompaña, paso a paso, a dejar listo lo que Claude necesita para trabajar solo |
@@ -217,22 +225,59 @@ computador de cualquier persona de tu equipo.
 
 ## Actualizar
 
-Pega este mensaje en Claude Code:
+No tienes que hacer nada. `/flow:setup` deja en tu proyecto una tarea
+de GitHub que una vez por semana revisa si flow tiene una versión nueva.
+Si la hay, abre una propuesta de cambio (un pull request) con los
+comandos nuevos, y la próxima vez que escribas `/resume` Claude te dice
+que está lista. Respondes "dale" y Claude la publica.
+
+Así, una mejora que hagas al flow mientras trabajas en un proyecto
+llega sola a todos los demás.
+
+Para que GitHub deje abrir esa propuesta, el proyecto necesita activado
+"Allow GitHub Actions to create and approve pull requests" (Settings,
+Actions, General). `/flow:setup` te avisa si falta.
+
+Si quieres la versión nueva ya, pega en Claude Code:
 
 > Actualiza el plugin flow y vuelve a correr /flow:setup.
 
 Claude trae la versión nueva de los comandos y conserva todo lo que tú
 cambiaste a mano.
 
+## Mejorar el flow
+
+El flow vive en este repositorio y en ningún otro lado. Cada proyecto
+tiene una copia de los comandos que se actualiza sola, y sus reglas
+propias (comandos, zonas delicadas, cómo se publica) en la sección
+"Workflow Adapter" de su `AGENTS.md`.
+
+Cuando algo del flow se pueda hacer mejor, el cambio se hace aquí, con
+un pull request a este repositorio, y no en la copia de un proyecto: una
+copia editada a mano deja de recibir actualizaciones. Lo que solo
+aplica a un proyecto va en su Workflow Adapter.
+
 ## Para personas técnicas
 
 - El plugin tiene un solo skill, `setup`; `prepare` cierra con el dueño
   lo que setup encontró pendiente. Los skills del flujo están en
-  `workflow/` y `scripts/install-skills.mjs` los copia a
-  `.claude/skills/` del proyecto, con un registro en
+  `workflow/`, el agente `tester` en `agents/`, y
+  `scripts/install-skills.mjs` los copia a `.claude/skills/` y
+  `.claude/agents/` del proyecto, con un registro en
   `.claude/skills/.flow.json`. Van en el repositorio porque las sesiones
   en la nube no cargan plugins de un marketplace.
-- Un skill propio del proyecto con el mismo nombre no se sobrescribe.
+- Un skill propio del proyecto con el mismo nombre no se sobrescribe,
+  salvo con `--adopt <nombres>`: así un proyecto que copió el flujo a
+  mano pasa a recibir las actualizaciones (git guarda el texto viejo).
+- `.github/workflows/flow-update.yml` (plantilla en
+  `skills/setup/templates/`) corre el instalador cada semana y abre un
+  PR `chore/flow-update` cuando hay cambios.
+- Pasos por tamaño: `slice` marca cada fase `small` o `full`; una fase
+  pequeña se salta `verify` y el probador es su prueba real.
+- Después de su propio merge, `ship` revisa producción (el deploy y los
+  errores de la hora anterior contra los de después) y deshace el
+  merge si algo se rompió: rollback instantáneo donde el adapter lo
+  permite, y siempre un PR que revierte.
 - Las reglas del proyecto están en `AGENTS.md`, sección "Workflow
   Adapter": comandos, zonas delicadas, qué hace un merge y cómo se
   comprueba que el sitio sigue sano. Los skills la leen primero.
@@ -240,6 +285,7 @@ cambiaste a mano.
   aplicación real, la revisión de código en dos ejes y el CI, todas
   sobre el último commit. Claude hace squash merge con `gh`.
 - `/drive` corre cada paso en un subagente nuevo y maneja un plan por
-  chat. Esta versión la inicia una persona. No tiene protección contra
-  dos ejecuciones al mismo tiempo, así que no la programes en horario.
+  chat. Normalmente la inicia una persona. Solo se puede programar en
+  horario si el adapter nombra un chequeo de arranque ("Unattended
+  runs") que impida dos ejecuciones al mismo tiempo.
 - Requiere git 2.38 o más nuevo y Node 18 o más nuevo.

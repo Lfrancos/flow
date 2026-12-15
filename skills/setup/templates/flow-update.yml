@@ -1,0 +1,89 @@
+# Keeps this project's copy of the flow workflow (the commands in
+# .claude/skills/ and .claude/agents/ that .claude/skills/.flow.json lists)
+# up to date with https://github.com/Lfrancos/flow. Written by /flow:setup.
+#
+# Once a week, or when started by hand (Actions tab, "Update flow", "Run
+# workflow"; or `gh api -X POST repos/<owner>/<repo>/actions/workflows/flow-update.yml/dispatches -f ref=<base branch>`),
+# it runs flow's installer. When the copy changed, it pushes the branch
+# `chore/flow-update` and opens a pull request. Nothing merges by itself:
+# the next /resume lists the pull request, and Claude merges it like any
+# other once the owner says so.
+#
+# The pull request needs the repository setting "Allow GitHub Actions to
+# create and approve pull requests" (Settings, Actions, General). Without
+# it the branch is still pushed and /resume shows it as work in flight.
+# A pull request opened with this workflow's token starts no other
+# workflow: CI runs when someone pushes to the branch or marks it ready.
+name: Update flow
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: flow-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch flow
+        run: git clone --depth 1 https://github.com/Lfrancos/flow "$RUNNER_TEMP/flow"
+      - name: Install the new copy
+        id: install
+        run: |
+          before="$(node -e 'try{console.log(require("./.claude/skills/.flow.json").version)}catch{console.log("none")}')"
+          node "$RUNNER_TEMP/flow/scripts/install-skills.mjs" . | tee "$RUNNER_TEMP/install.txt"
+          after="$(cat "$RUNNER_TEMP/flow/workflow/VERSION")"
+          git add -f .claude/skills .claude/agents
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "after=$after" >> "$GITHUB_OUTPUT"
+      - name: Push the branch and open the pull request
+        if: steps.install.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.install.outputs.before }}
+          AFTER: ${{ steps.install.outputs.after }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c chore/flow-update
+          git commit -m "chore(workflow): update flow $BEFORE -> $AFTER"
+          git push --force-with-lease origin chore/flow-update
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:chore/flow-update&state=open" --jq 'length')"
+          if [ "$existing" = "0" ]; then
+            {
+              echo "The flow workflow has a new version: $BEFORE -> $AFTER."
+              echo
+              echo "Only the workflow commands copied from https://github.com/Lfrancos/flow changed."
+              echo "The project's own rules (the Workflow Adapter in AGENTS.md) are untouched."
+              echo "If the new version reads a line the adapter does not have yet, run /flow:setup again after merging."
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/install.txt"
+              echo '```'
+            } > "$RUNNER_TEMP/body.md"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" \
+              -f title="chore(workflow): update flow to $AFTER" \
+              -f head=chore/flow-update -f base="$BASE" \
+              -F body=@"$RUNNER_TEMP/body.md" \
+              || echo "::warning::Could not open the pull request (the setting that lets Actions create pull requests may be off). The branch chore/flow-update is pushed."
+          fi

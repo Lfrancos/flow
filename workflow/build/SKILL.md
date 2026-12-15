@@ -6,7 +6,7 @@ description: Build one phase of a sliced plan, test first, in one session - a br
 # Build
 
 The third step of the workflow: align → slice → **build** → verify →
-review → ship. One phase per session. The plan already holds every
+review → tester → ship. One phase per session. The plan already holds every
 decision; this step turns one phase into code without asking the owner
 anything the plan answers.
 
@@ -27,13 +27,20 @@ done. State its name and criteria before starting.
   the plan does not already grant (a product question, a credential, an
   action in an external account): call the `park` skill and stop. An
   entry with an *Answered* line under it is closed. An unanswered entry
-  already marked *Parked* is not parked again. In a chat with the owner,
-  show him the question so he can answer now, and on an answer follow
-  the `park` skill's step 5.
-- A sensitive area the adapter lists needs the owner's approval upfront.
-  Only a dated Decision in the plan, in his words, that approves building
-  it counts. With one, build it. Without one, call the `park` skill and
-  stop.
+  already marked *Parked* is not parked again and sends no second
+  notification. If the status line does not show `⏸️ Parked` yet (slice
+  parked a later phase and earlier ones were built), set the status line
+  and board row as the `park` skill's step 1 says, then save them with
+  its step 2 (commit, docs check, push), with no notification. Then, in
+  a chat with the owner, show him the question so he can answer now, and
+  on an answer follow the `park` skill's step 5; otherwise take the next
+  plan in the queue.
+- A sensitive area the adapter lets Claude build and merge alone is
+  built like any other code; ship decides the merge.
+- Any other sensitive area the adapter lists needs the owner's approval
+  upfront. Only a dated Decision in the plan, in his words, that
+  approves building it counts. With one, build it. Without one, call the
+  `park` skill and stop.
 
 ## 1. Branch
 
@@ -67,12 +74,15 @@ blocker must build it.
 - If a later phase builds it, the phase order is wrong. Fixing the order
   is technical, so fix it where the "blocked by" edges allow, log the
   reason, then go back to §0 and build the phase that is now first.
+  Where the edges forbid it, move the criterion into the phase that
+  builds the thing, log the reason, and go on.
 - If git history or the plan shows the thing was renamed or moved, add a
   dated note to the plan and go on. Your own sense that another page
   "means the same thing" is not enough.
 - Otherwise meeting the criterion means choosing what the user gets
-  instead, and that choice is the owner's. Do not pick the nearest thing
-  that exists. Call the `park` skill.
+  instead, and that choice is the owner's. Rewording the criterion
+  changes what he approved. Do not pick the nearest thing that exists.
+  Call the `park` skill.
 
 When a question is parked, build only the code whose behaviour no answer
 could change. Code is touched by the question when any of its options
@@ -100,6 +110,7 @@ What makes a test worth keeping:
   recomputed the way the code computes them.
 - Mocks only at system boundaries (the database, network, time, the
   browser); never mock the module under test or its own collaborators.
+  Fake timers for anything time-based.
 - The name reads as the behaviour: "shows Retry after the second failure".
 
 A project with no test runner yet: the first phase that needs tests adds
@@ -129,7 +140,11 @@ creates. Refactoring for cleanliness belongs to the review step.
   try there may read data and add test data. A try that deletes or
   rewrites data is a standing stop, so park instead. When that
   environment is the real database at the owner's own risk, follow the
-  adapter's "Test database" rules to the letter.
+  adapter's "Test database" rules to the letter. If the answer is no,
+  the choice is technical, so log the reason. If it is yes, or neither
+  can tell, park it. Never hand it to verify, review or the tester as a
+  risk to try. A doubt that is only technical, such as whether a query
+  is fast enough, still goes to the Phase Log's real-app checks.
 - Follow the project's rules in `AGENTS.md`.
 
 ## 5. Docs in the same commit
@@ -140,30 +155,46 @@ the bottom of the decision log. Run the adapter's docs check.
 
 ## 6. One commit, one log line
 
-- First reread everything you decided alone in this session against the
-  `park` skill's step 0. Anything step 0 calls a product question goes to
-  the `park` skill, not into the commit as "decided alone". A park found
-  here ends the build with the `park` skill's steps instead of the rest
-  of §6 and §7: first undo the code the question touches; the `wip`
-  commit keeps only what no answer could change.
+- First reread everything you decided alone in this session, and every
+  risk you were about to hand on, against the `park` skill's step 0.
+  Anything step 0 calls a product question goes to the `park` skill, not
+  into the commit as "decided alone". Following a rule that already
+  exists in the app stays technical, as step 0 says. A park found here
+  ends the build with the `park` skill's steps instead of the rest of
+  §6 and §7: no `feat` commit and no "built" status line; the draft PR
+  is the one park's step 2 opens. First undo the code the question
+  touches; the `wip` commit keeps only what no answer could change.
 - One commit for the phase, in the adapter's commit style (by default
   `feat(<area>): <what the user gets>`), with a body naming the plan, the
-  phase and the criteria.
+  phase and the criteria, and the adapter's commit trailer if it names
+  one.
 - A Phase Log entry in the plan: date, phase, commit, the tests added
   (file and count), the full-suite result, any seam or open question
   added, and what to check in the real app (the phase's demo).
-- Board row and status line: "Phase N built; next: verify".
+- Board row and status line: "Phase N built; next: verify". For a phase
+  the plan sizes `small` the next step is the review loop: "Phase N
+  built; next: review" (the `slice` skill's step 2 has the sizes).
+- A small phase that outgrew its size is full from now on. That is the
+  case when the diff no longer meets every condition the `slice` skill's
+  step 2 lists for a small phase. Say so in the Phase Log entry, change
+  the phase's `Size:` line to `full` with the reason, and name verify as
+  the next step.
 
 ## 7. Push, draft PR, stop
 
 Push the branch, and if it has no PR yet, open one as a **draft** at this
-first push: title `<type>(<area>): <plan> phase N` and a body naming the
-plan, the phase, its criteria and "Not ready: verify, review and ship
-come next". Work in flight is then visible on GitHub. If the branch
-already has a PR, the push updates it. With no GitHub remote or no `gh`,
+first push. Before that push, add any passing production check no plan
+has logged yet, as the `ship` skill's step 6d says: the next PR Claude
+opens carries it. The draft PR: title `<type>(<area>): <plan> phase N`
+and a body naming the plan, the phase, its criteria and "Not ready:
+verify, review, tester and ship come next". Work in flight is then
+visible on GitHub. Do not ask for a preview deployment here: verify asks
+for one when it needs it. Where CI skips draft PRs (the adapter's "CI"
+line), the suite this step ran is the check until `ship` marks the PR
+ready. If the branch already has a PR, the push updates it. With no GitHub remote or no `gh`,
 say so and leave the branch local.
 
 Do not mark the PR ready, merge it, or mark the phase or plan done.
 Final message, short: branch, draft PR link, commit, tests added and the
 suite result, criteria the phase targets, anything parked, and the next
-step (verify Phase N).
+step (verify Phase N, or the review loop for a small phase).
