@@ -120,6 +120,7 @@ Where the automated tests go, following the adapter's test rules. No real databa
 *(slice)* One phase per fresh session, each demoable.
 ### Phase 1: <name>
 Blocked by: <phase, or nothing>.
+Size: <small | full> (<why>). Small skips verify; the `slice` skill has the rule.
 Demo: <what can be shown when it is done>.
 - …
 - Satisfies AC-n.

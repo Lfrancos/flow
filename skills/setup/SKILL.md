@@ -147,7 +147,8 @@ or leave it and say why.
    `.github/workflows/flow-update.yml`, unless the project has it. It is
    flow's own updater, not the project's CI: once a week it opens a pull
    request when flow has a new version, so a change made to the workflow
-   for one project reaches every project. Say in the report that it
+   for one project reaches every project. If `.gitignore` ignores
+   `.github/`, stage it with `git add -f`. Say in the report that it
    needs the repository setting "Allow GitHub Actions to create and
    approve pull requests" to open that pull request.
 
