@@ -1,6 +1,6 @@
 ---
 name: drive
-description: Hand Claude the whole job. Takes the top plan of the board's Now queue that it can take and runs every step for it - slice, build, verify, review, tester and ship, merge and production check included - each step in a fresh sub-agent, phase after phase, without the owner in the chat. Stops when that plan is done, or when something needs the owner (a question only they can answer, a key, a look before it goes live), or a phase gets stuck or is reverted. Use when the user runs /drive, says "run the queue", "do it all", "take it from here" or "drive <plan>". "/drive dry run" names the piece it would take and why, then stops.
+description: Hand Claude the whole job. Takes the top plan of the board's Now queue that it can take and runs every step for it - slice, build, verify, review, tester and ship, merge and production check included - each step in a fresh sub-agent, phase after phase, without the owner in the chat. Stops when that plan is done, or when something needs the owner (a question only they can answer, a key, a look before it goes live), or a phase gets stuck or is reverted. Use when the user runs /drive, says "run the queue", "do it all", "take it from here" or "drive <plan>", "corre la cola", "hazlo todo", "encárgate desde aquí". "/drive dry run" names the piece it would take and why, then stops.
 ---
 
 # Drive
