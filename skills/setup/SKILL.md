@@ -73,6 +73,15 @@ with a command that prints the part before `=`).
   against, and whether any test reaches a real database or the network.
 - CI: workflow files, what runs on a PR, required checks if `gh` can read
   them.
+- What costs money per run: preview builds, CI minutes (a private
+  repository has a monthly free allowance; `gh` can show this month's
+  use), scheduled jobs that run every few minutes. For CI, note which of
+  these it already does: skips draft PRs, cancels a run when a newer
+  push arrives, caches dependencies and the build, runs the docs check
+  alone for a docs-only change, does not repeat the tests on a merge
+  whose code its PR already passed. Write the adapter's "Paid runs" line
+  from this, and the "Ready for /drive" line on paid runs with what is
+  missing. Report, never change CI here: `/prepare` offers the fixes.
 - The language the existing docs, comments and commits are written in.
 - The owner: `git config user.name`, and the top author of `git shortlog -sn`.
 

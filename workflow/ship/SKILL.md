@@ -135,6 +135,10 @@ on the branch, `docs(plans): <plan> phase N ships as PR #N`:
 - **Queued plans the diff touches** (3a, below).
 
 Run the docs check, push, then mark the PR ready (`gh pr ready`).
+From here on every push to the PR runs CI again, which costs minutes
+where the adapter's "Paid runs" line says so: commit the docs, triage
+and description fixes that come later, then push them together, once,
+not commit by commit.
 Rewrite its description, following the repository's PR template if it
 has one: what the user gets, the before and after pictures (as image
 links to the files at the head commit), the criteria with their results,
@@ -204,7 +208,8 @@ ready again (`gh pr ready <PR> --undo`, then `gh pr ready <PR>`).
 
 An automated review that runs once per PR: wait for its comment and
 triage it once, with the review loop's classes, logged in the same
-triage log. Fix its Must-fix and Should-fix items test first. A push
+triage log. Fix its Must-fix and Should-fix items test first, and push
+all the fixes and the log entry in one push. A push
 after it gets no new pass, so do not wait for one. Do not wait for it on
 a PR the adapter says it skips.
 

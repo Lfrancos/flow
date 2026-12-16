@@ -212,6 +212,25 @@ opciones:
 3. **Seguir sin eso.** Claude construye igual, pero se detiene antes de
    publicar lo que no pudo probar.
 
+## Lo que cuesta plata
+
+Algunas cosas se cobran cada vez que corren: construir una versión de
+prueba de tu aplicación (un preview) en el hosting, y los minutos de las
+revisiones automáticas en GitHub cuando el repositorio es privado y se
+pasa de lo gratis del mes. Claude las corre solo cuando una revisión las
+necesita:
+
+- **Un preview por tanda de cambios**, nunca uno por cada ajuste
+  pequeño.
+- **Los cambios a un PR listo se suben juntos**, una vez, porque cada
+  subida vuelve a correr las revisiones.
+- **Nada se repite sobre código que ya pasó.** Si un PR ya pasó las
+  pruebas y entra igual a la rama principal, no se vuelven a correr.
+
+`/flow:setup` anota en el Workflow Adapter qué cuesta plata en tu
+proyecto (la línea "Paid runs") y qué le falta a tu CI para no
+gastar de más. `/prepare` te propone los arreglos en un pull request.
+
 ## Usarlo desde la nube
 
 No hay nada más que instalar. Al preparar tu proyecto, los comandos
