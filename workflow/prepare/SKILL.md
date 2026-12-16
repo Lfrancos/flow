@@ -155,6 +155,25 @@ where the login lives (an env name, never the value in a file).
 development database, or preview deployments with Preview env
 variables. Claude records how to start it and its URL.
 
+**Paid runs kept to what a check needs.** Claude writes the CI changes
+the "Ready for /drive" line names as missing and publishes them in a
+pull request the owner says "merge" to; each keeps the same checks and
+only drops a repeat:
+- `if:` on the job so a draft PR runs nothing, with `ready_for_review`
+  among the pull request events so marking it ready starts the run.
+- A `concurrency` group per PR with `cancel-in-progress` for pull
+  requests, so a newer push stops the older run.
+- The package manager's cache and the framework's build cache.
+- A docs-only change runs the docs check alone.
+- A push to the base that is a squash merge of exactly the code its
+  PR's head passed CI on (same tree, newest run of the job passed)
+  skips the tests and lint; any doubt runs everything. Keep the build
+  where it refreshes a cache that PRs restore.
+- Previews built only when asked for (Vercel: an ignore command that
+  builds a preview only for a commit marked as the adapter says), when
+  the owner agrees, since it changes how he sees work in progress.
+Then fill the adapter's "Paid runs" line.
+
 **A production approval gate.** Claude writes the workflow, its checks
 and their tests, and publishes them in a pull request the owner says
 "merge" to. A workflow can be started only once it is on the base

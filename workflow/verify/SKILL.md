@@ -40,7 +40,8 @@ URL, which database it uses and how to log in.
   folders changed between its commit and the head. When none does, ask
   for one as the adapter's "Previews" line says, once per verify run,
   then wait until it is ready. Previews can cost money: never ask for
-  one when a preview already serves the head's code. Send any
+  one when a preview already serves the head's code, and check every
+  criterion the preview can serve before a fix asks for another one. Send any
   protection bypass secret only to the preview's own host.
 - **The adapter's "Test database" line says the owner accepted the real
   database at their own risk** (a dated line in their words): use it
