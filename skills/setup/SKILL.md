@@ -17,7 +17,15 @@ ask for the technical detail, and then give it. The files you write stay
 precise and technical: agents read those.
 
 The templates are in `${CLAUDE_SKILL_DIR}/templates/`: `adapter.md`,
-`board.md`, `decisions.md`, `triage-log.md`.
+`board.md`, `decisions.md`, `triage-log.md`, `flow-update.yml`.
+
+**Where flow is.** `${CLAUDE_PLUGIN_ROOT}` below is the folder of the
+installed plugin. In a cloud session, where marketplace plugins do not
+load, clone the plugin instead (`git clone --depth 1
+https://github.com/Lfrancos/flow <scratch>/flow`), read this file from
+there, and use that folder wherever this file says
+`${CLAUDE_PLUGIN_ROOT}` (and its `skills/setup` folder for
+`${CLAUDE_SKILL_DIR}`).
 
 ## 0. Check the ground
 
@@ -111,8 +119,9 @@ or leave it and say why.
 
 0. **The workflow commands.** Run, from the repository root:
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/install-skills.mjs"`.
-   It copies the workflow skills into `.claude/skills/` and records them
-   in `.claude/skills/.flow.json`. They are part of the repository from
+   It copies the workflow skills into `.claude/skills/` and the `tester`
+   agent into `.claude/agents/`, and records them in
+   `.claude/skills/.flow.json`. They are part of the repository from
    then on, so a cloud session, a teammate or a scheduled run gets them
    with the clone and nobody installs anything. It never overwrites a
    skill the project already had under the same name: it prints those as
@@ -120,6 +129,28 @@ or leave it and say why.
    (`git check-ignore .claude/skills`), stage these files with
    `git add -f` and say so in the report. On a rerun the same command
    updates the copies to the installed plugin's version.
+
+   **A project that copied the workflow by hand earlier** (skipped names
+   that are flow's own commands, such as `build` or `ship`, often with
+   project rules written inside them): those copies stop it from ever
+   getting flow's updates. Compare each with flow's version. Everything
+   in them that belongs to this project only (its commands, paths,
+   decision numbers, hosting ids, preview rules, extra steps) moves into
+   the adapter's lines, so nothing the project relies on is lost; a
+   general improvement flow lacks goes in the report as something to
+   add to flow itself. Then rerun the installer with
+   `--adopt <those names>`: flow's copies replace them and are managed
+   by flow from then on. Do this only with the owner's yes, given after
+   the report names each copy and what moved where.
+
+   **Updates.** Copy `templates/flow-update.yml` to
+   `.github/workflows/flow-update.yml`, unless the project has it. It is
+   flow's own updater, not the project's CI: once a week it opens a pull
+   request when flow has a new version, so a change made to the workflow
+   for one project reaches every project. If `.gitignore` ignores
+   `.github/`, stage it with `git add -f`. Say in the report that it
+   needs the repository setting "Allow GitHub Actions to create and
+   approve pull requests" to open that pull request.
 
 1. **`AGENTS.md`.** If missing, create it with short sections: The Stack,
    Commands, Critical rules (the rules found under "What is sensitive"),
@@ -238,5 +269,6 @@ branch, commit, and report again.
 - Read values of secrets never; names only.
 - Never start the app, run a migration, a seed, or any script that writes
   to a database or calls an external service.
-- Never change application code, CI or settings. Setup writes docs only.
+- Never change application code, CI or settings. Setup writes docs, the
+  workflow commands and flow's own updater only.
 - A fact not found is written as "not found", never guessed.

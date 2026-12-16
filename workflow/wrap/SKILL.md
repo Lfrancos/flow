@@ -6,9 +6,11 @@ description: End-of-chat close-out. Writes the session into the active plan's Ph
 # Wrap
 
 The last thing in every chat. A chat does one step (align, slice, build a
-phase, verify it, review it, or ship it), then wraps. The next chat starts
-with `/resume` and reads only what this step wrote into the
-repository.
+phase, verify it, review it, test it, or ship it), then wraps. A `/drive`
+chat the owner started runs many steps, each in a sub-agent, and wraps
+once at the end (the `drive` skill's step 6). An unattended drive runs no
+`/wrap`. The next chat starts with `/resume` and reads only what this
+step wrote into the repository.
 
 ## 1. Write it down
 
@@ -21,8 +23,11 @@ branch, the files touched, or what the owner named). Then:
   never edit an earlier entry.
 - Update the plan's `> **Plan status:**` line and its row on the board so
   both name the same next step. A plan parked on the owner keeps its
-  `⏸️ Parked` mark and its question: wrap adds the history and never
-  clears a park, unless the owner answered in this chat.
+  `⏸️ Parked` mark or its "Phase K parked" note, and its question: wrap
+  adds the history and never clears a park, unless the owner answered in
+  this chat. It keeps a `stuck after three fix rounds` or `waiting on
+  <owner>` status the same way, unless the owner said in this chat that
+  the cause is fixed.
 
 If no plan fits, add a dated line to the board's Loose ends section instead.
 
@@ -34,12 +39,15 @@ If no plan fits, add a dated line to the board's Loose ends section instead.
    first; never commit to the base. Stage only the plan, the board and
    the files this chat changed, commit in the adapter's commit style, and
    push. Pushing here covers branches that `align` and `slice` leave
-   local by design.
+   local by design, and steps that commit without pushing on the
+   owner's computer (verify, the review loop).
 3. Run `git status` and compare every local branch this chat touched with
    its remote and its PR. A pushed branch with work and no PR gets a draft
    PR now (the `build` skill's title and body; for a branch that holds
    only a plan, `docs(plans): <plan>`), so no work sits where only a
-   branch list would find it. Say plainly, one line each: "uncommitted
+   branch list would find it. Before that PR's first push, add any
+   passing production check no plan has logged (the `ship` skill's step
+   6d). Say plainly, one line each: "uncommitted
    changes in Y", "draft PR Z opened for branch X", or "everything is
    pushed and in PR Z". With no GitHub remote or no `gh`, say the work is
    committed locally only.

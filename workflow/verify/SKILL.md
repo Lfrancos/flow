@@ -6,9 +6,17 @@ description: Check a built phase against its plan's acceptance criteria in the r
 # Verify
 
 The fourth step of the workflow: align → slice → build → **verify** →
-review → ship. Build proved the code against unit tests; verify proves
-the phase against its acceptance criteria in the running app. Verify is
-honest before it is green.
+review → tester → ship. Build proved the code against unit tests; verify
+proves the phase against its acceptance criteria in the running app. It
+is done by the building agent, so it checks its own work: the tester
+agent later does the same from cold. Verify is honest before it is
+green.
+
+Verify runs once per build. When the review loop changes code
+afterwards, the tester checks the final code and verify does not run
+again (with no tester in the adapter, it does). A phase the plan sizes
+`small` skips this step: it goes from build to the review loop, and the
+tester is its real-app check.
 
 ## 0. Read
 
@@ -28,7 +36,12 @@ URL, which database it uses and how to log in.
 - **A safe environment is named** (a local test server on a test
   database, or a preview deployment): start it or find it as the adapter
   says and wait until the page answers. For a deployment, check it
-  serves the code under test before using it.
+  serves the code under test before using it: no file outside the docs
+  folders changed between its commit and the head. When none does, ask
+  for one as the adapter's "Previews" line says, once per verify run,
+  then wait until it is ready. Previews can cost money: never ask for
+  one when a preview already serves the head's code. Send any
+  protection bypass secret only to the preview's own host.
 - **The adapter's "Test database" line says the owner accepted the real
   database at their own risk** (a dated line in their words): use it
   under that line's rules. Mark every row you add as a test, change and
@@ -59,9 +72,13 @@ For each criterion of the phase, in order:
    DOM text, a console or server log line, a command and its output).
    For each criterion a person can see, save a screenshot of the same
    screen build photographed, as
-   `<evidence folder>/<plan-slug>-phase-N/after-AC-n.png`, and look at
-   it: the picture must show the criterion's words true, and match the
-   plan's `## The picture` where the plan has one.
+   `<evidence folder>/<plan-slug>-phase-N/after-AC-n.png` (or `.jpg`),
+   and look at it: the picture must show the criterion's words true, and
+   match the plan's `## The picture` where the plan has one. A DOM text
+   or a log line proves the rest; take no picture for those. Capture the
+   viewport or the one element, never the full page, as a JPEG at
+   quality 70 or a PNG under 300 KB: every session downloads the
+   evidence folder, and it grows with every phase.
 4. Mark it:
    - **PASS** only with evidence that shows the criterion's words true.
    - **FAIL** with what happened instead and how to reproduce it.
@@ -109,11 +126,13 @@ PASS only when every criterion passes. Otherwise FAIL or BLOCKED, with the list.
   this step: say what failed and stop.
 - **BLOCKED:** say exactly what unblocks it. A gap the agent can close
   (missing test data in a test environment, a tool already installed) is
-  closed, and verify runs again. Call the `park` skill and stop for the
+  closed, and verify runs again: through the project's seed script, or
+  data made in the app while signed in as a test account. Call the `park` skill and stop for the
   rest: a dependency the plan did not name, a gap only the owner can
   close (a credential, an external account, a safe environment that does
   not exist yet), or closing the piece with a BLOCKED criterion, which
   needs his written yes.
 
 Commit the report and the plan line together (`docs(testing): verify
-<plan> phase N`).
+<plan> phase N`). Push in a cloud session, where the container is
+deleted at the end; on the owner's computer, `/wrap` pushes.

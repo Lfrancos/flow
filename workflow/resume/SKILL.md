@@ -19,17 +19,21 @@ Then gather:
 - **Git:** current branch, uncommitted changes (`git status --short`),
   commits ahead of or behind the base branch.
 - **Branches in flight:** fetch every remote branch (`git fetch origin
-  --prune`), then run the branch scan from the repository root:
+  --prune`), then run the branch scan from the repository root: the
+  one the adapter's "Branch scan" line names, or by default
   `node "${CLAUDE_SKILL_DIR}/scripts/branches-in-flight.mjs" --base <base branch> --plans <plans folder>`.
   It lists each branch that still holds work the base branch lacks, with
   the plan files it changes; squash-merged branches drop out. It ends with
   branches still on the remote that the base already has, in two lists:
   every commit already in the base (with a delete command), and changes
   the base holds without the commits (squash merges, or work made and
-  undone on the branch). For the briefing, build one delete command from
-  the first list plus each branch of the second whose PR merged (check it
-  on GitHub), leaving out any branch with an open PR. Give it to the owner
-  with the count; only the owner runs it, never the agent. If the scan
+  undone on the branch). For the briefing, name the first list plus each
+  branch of the second whose PR merged (check it on GitHub), leaving out
+  any branch with an open PR, and give the owner the count. On the
+  owner's yes the agent deletes them as the adapter's "Deleting merged
+  branches" line says (for example a workflow that refuses the base
+  branch and any branch with an open PR); where it names none, give the
+  owner one delete command to run. If the scan
   exits with an error, say so in the briefing; never read a failed scan as
   "nothing in flight". A repository with no remote has no branches in
   flight to scan: list the local branches instead and say so.
@@ -38,10 +42,13 @@ Then gather:
   the branch's copy (`git show origin/<branch>:<path>`) and brief from the
   newest one, the copy whose last commit touching that file is the most
   recent (`git log -1 --format=%cI origin/<branch> -- <path>`, the same
-  for the base).
+  for the base). A branch flagged as conflicting with the base is often a
+  stale one whose work reached the base another way; its copy is newest
+  only if that date says so.
 - **Open PRs:** the open PRs (`gh pr list --state open`, or the session's
   GitHub tools) with each PR's title, branch, CI state and whether it
-  waits on the owner. Match them to the branches in flight: a branch with
+  waits on the owner (a look, a go-ahead, merge order for stacked PRs).
+  Match them to the branches in flight: a branch with
   no PR is work nobody can see on GitHub, and the briefing says so. Before
   calling a branch "no PR", look for a closed one on it (`gh pr list
   --state closed --head <branch>`); the list also holds merged PRs, so
@@ -60,8 +67,14 @@ Then gather:
 - **Plans in progress:** for each Now plan, its status line, its first phase
   not yet done, the last Phase Log entry, any Open questions, and any owner
   checks not yet confirmed. Use the newest copy of the plan (above).
-- **Evidence:** the latest verify report for the piece on the current
-  branch, in the adapter's evidence folder.
+- **Evidence:** the latest tester or verify report for the piece on the
+  current branch, in the adapter's evidence folder.
+- **Production checks not yet logged:** Claude's own merges whose plan
+  has no production check line yet, found and run as the `ship` skill's
+  step 6d says (reading only; this skill writes nothing for them). Each
+  one's line waits for the next PR Claude opens. A check that now fails
+  is not briefed and left: it goes to ship's step 6c at once, before the
+  briefing.
 
 If the board and reality disagree (a plan says in review but its PR is
 merged, a branch with no plan), note it for the briefing. Do not fix it
@@ -77,10 +90,12 @@ One message, short, in this order:
    back to its place in the queue.
 2. **Where we are:** branch, uncommitted work, the branches in flight
    (branch, plan, next step, its PR or "no PR"), PRs waiting and what each
-   needs from the owner. Merge order if they are stacked.
+   needs from the owner. Merge order if they are stacked. Then the
+   production checks not yet logged, one line each (the PR, passed, any
+   errors named), or nothing when there are none.
 3. **Plans:** a table of the Now queue, in order, with state and next
    step. One line for Next ("N plans waiting: ..."), one for the "To try"
-   list, and one for loose ends.
+   list ("N entries, M flagged"), and one for loose ends.
 4. **Mismatches:** only if any.
 4b. **Not ready for Claude to work alone:** only if a `### Ready for
    /drive` line in the adapter says missing, or a check failed while
@@ -132,7 +147,10 @@ path you chose:
   `align` skill on it. After the plan is written, go to *Reorganize*.
 - **Small, no plan:** a bug with an obvious fix, a typo, one session of
   mechanical work. Add it to the board's loose ends with today's date,
-  then do it, following the adapter's rules.
+  then do it, following the adapter's rules: a branch, a test for the
+  change, a PR. It merges as the adapter's "Small fixes" line says, and
+  never when it touches a sensitive area; with no such line its PR waits
+  for the owner's go-ahead.
 - **A change to an existing plan:** open that plan, record the change as a
   dated decision in it, and adjust its phases. Ask only what the plan does
   not already answer.

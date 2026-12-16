@@ -1,6 +1,6 @@
 ---
 name: park
-description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
+description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and hands over: a drive run stops (one plan per chat), and a chat names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
 ---
 
 # Park
@@ -37,10 +37,12 @@ plan's own lists.
 - **Owner step**: something only the owner can do, from the standing
   "stops" list (a key or credential, an action in an external service account,
   his written yes to close with a BLOCKED criterion, his approval
-  upfront to build a sensitive area). Park it the same way.
+  upfront to build a sensitive area the adapter does not let Claude
+  build alone). Park it the same way.
 
 A PR that is finished and waits only for the owner's go-ahead or his
-look before it goes live is not parked. Ship leaves it ready, and
+look before it goes live is not parked, nor one whose production
+approval gate waits for his "go". Ship leaves it ready, and
 `/resume` lists it under PRs waiting with what he needs to do.
 
 Every owner step is written so the owner can do it from his phone: one
@@ -63,10 +65,13 @@ Append to `## Open questions`:
   <What needs deciding or doing, and why the piece cannot go on without it.>
   Options: (a) <option>: <what happens next>. (b) <option>: <what happens next>.
   Recommendation: <option>, because <reason>.
+  Chat: <link>.
 ```
 
 - Each option says what the agent does on that answer, so the answer
   alone is enough to resume.
+- The chat link: in a cloud session, the session link the commit
+  trailer uses; elsewhere, the session name and date.
 - For an owner step, one option is enough: what the owner does, where,
   and what the agent does once it is done.
 
@@ -82,7 +87,9 @@ Then:
 - **Earlier phases still buildable** (slice found the question in a
   later phase): the status line and board row keep the next buildable
   phase as the next step and add `Phase K parked on <owner>`. The row
-  waits on the owner only once the build reaches Phase K.
+  waits on the owner only once the build reaches Phase K. Then build
+  sets the ⏸️ marks from the existing entry, with no second
+  notification. Ship and wrap keep the note.
 - **Phase Log:** one dated line: what was done before parking, the
   question, and the commit the work is on.
 
@@ -94,8 +101,10 @@ Nothing waits only in the chat or the working tree.
    (`wip(<area>): <plan> phase N, parked`), then the plan and board
    change (`docs(plans): park <plan> phase N`).
 2. Run the adapter's docs check.
-3. Push. A parked piece must be visible to `/resume` from any
-   machine. If the branch has no PR yet, open a draft PR: with the
+3. Push, in any session. A parked piece must be visible to `/resume`
+   from any machine. If the branch has no PR yet, first add any passing
+   production check no plan has logged (the `ship` skill's step 6d),
+   then open a draft PR: with the
    `build` skill's title and body when it holds code, or titled
    `docs(plans): <plan>, parked on <owner>` when it holds only the plan.
 
@@ -110,22 +119,32 @@ notification tool (Claude Code's `PushNotification`), send one, under
 One notification per park; routine progress sends nothing. If the tool is
 missing, as it is for an agent another session started, put the exact
 line in your final message under "Notification to send", and the session
-that started you sends it. When the owner is in the chat, the message of
-step 4 is the notification.
+that started you sends it. If the tool reports the notification was not
+sent, say so in the final message; `/resume` still shows the question
+first either way. When the owner is in the chat, the message of step 4
+is the notification.
 
 ## 4. Move on
 
 The step ends here for this piece. Do not keep building around the
-question. Say in two lines what was parked and why, then name the next
-plan in the queue and its next step. If the owner is there and answers at
-once, go to step 5 and continue.
+question.
+
+- When a driver is running, hand back to it: `drive` stops the run,
+  since it drives one plan per chat, and its final message names the
+  top row of Now that is not parked, read from the newest copy of each
+  plan as `/resume` does (the base branch may not show a park made on a
+  branch yet), for a new chat to take.
+- In a chat with the owner, say in two lines what was parked and why,
+  then name the next plan in the queue and its next step. If he is
+  there and answers at once, go to step 5 and continue.
 
 ## 5. When the answer comes
 
 Usually in `/resume`, sometimes in any chat. Write the answer on the
 piece's branch, where the question is, even when the chat runs on another
-branch. If that branch is gone, start `docs/<slug>` from the base branch
-and write it there:
+branch (the newest copy of the plan). If that branch is gone (earlier
+phases merged and the branch was deleted), start `docs/<slug>` from the
+base branch and write it there:
 
 1. Add the answer as a dated decision to the plan's `## Decisions`, in
    the owner's words where exact, with the reason.
@@ -144,3 +163,5 @@ and write it there:
   entries and one notification naming both.
 - Never park a technical choice to avoid deciding it.
 - Never delete or rewrite earlier Open questions or Phase Log entries.
+- A rehearsal park (a practice plan, a sandbox) still sends a real
+  notification. Tell the owner before the rehearsal starts.
