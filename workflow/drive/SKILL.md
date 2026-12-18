@@ -95,7 +95,8 @@ Check, do not trust the adapter's lines:
    or project id, differs from production's; keys and passwords are
    never read).
 3. **A test user and a safe place to run the app**, as the adapter's
-   "Real-app checks" line names them, when the plan's phases have
+   "Real-app checks" and "Signed-in checks" lines name them (a way to
+   sign in from this session without the owner), when the plan's phases have
    something to check on screen.
 4. **The hosting tools**, where the adapter names a production check
    that needs them (for example the Vercel tools): present in this

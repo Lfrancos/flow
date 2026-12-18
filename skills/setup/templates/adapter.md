@@ -38,6 +38,14 @@ not found in the code: check it. -->
   database it uses and how to log in; or "Not available: real-app criteria
   are BLOCKED until a safe environment exists"; never production unless
   the Test database line below says the owner accepted it>.
+- **Signed-in checks:** <how Claude signs in as a test user BY ITSELF from
+  each place it runs, never seeing the password and never asking the
+  owner: a login helper script that reads the test credentials (where
+  the env file is present), and from a cloud session the CI job that
+  signs in on a preview and prints `CHECK PASS|FAIL` lines (its file, how
+  to start it by API, how to read its log); or "missing: /prepare sets it
+  up">. The owner is asked to look only at how something looks or reads
+  before it goes live, never to sign in for a check.
 - **Test database:** <one of: `separate: <name of the development
   database or project>`; `real database, own risk: accepted by <owner>
   on <date>, "<their words>"`; `missing`>. Only the owner's dated
@@ -177,7 +185,9 @@ both. `/prepare` walks the owner through any line that is missing.
   organization that owns the repository):
 - A test database separate from production, reachable from every place
   Claude runs (local env, cloud environment, preview deployments):
-- A way for the agent to log in without real credentials (test accounts):
+- A way for the agent to log in without real credentials (test accounts),
+  by itself from every place it runs, the cloud included (a CI job that
+  signs in when the password lives only in CI secrets):
 - A safe place to run the app (a local test server or preview deployments):
 - CI that runs tests, lint and build on every PR:
 - Paid runs kept to what a check needs: CI skips draft PRs, cancels a

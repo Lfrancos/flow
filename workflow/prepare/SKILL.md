@@ -53,7 +53,15 @@ item yourself; the adapter's line is a claim, the check is the fact.
   pointing at the same project are one database.
 - Never print, copy or open a secret value. Read names; compare hosts.
 
-**3. A test user** to log in with, that is not the owner's own account.
+**3. A test user** to log in with, that is not the owner's own account,
+and a way for Claude to sign in with it **by itself from every place it
+runs**, without ever seeing the password. Ready only when Claude has
+signed in from here and seen a signed-in page. The usual gap: the test
+password lives only in the CI's secrets (GitHub Actions secrets, for
+example) and a cloud session cannot read them, so every signed-in check
+stops for the owner. That gap is missing, not ready: the fix is a
+signed-in check that runs in CI (see "Signed-in checks from the cloud"
+below). Asking the owner to sign in for a check is never the plan.
 
 **4. A safe place to run the app**: a local dev server on the
 development database, or preview deployments that use it.
@@ -151,6 +159,51 @@ elsewhere).**
 seed script or the app's sign-up), with an invented email, and writes
 where the login lives (an env name, never the value in a file).
 
+**Signed-in checks from the cloud.** When the test password lives only
+where a cloud session cannot read it (CI secrets), Claude does not ask
+the owner to sign in for each check. It writes a CI job that signs in
+for it and reports back; the password stays in CI. Claude builds it, and
+the owner says "merge" to it (it touches the test login, a sensitive
+area). It holds all of these (first built in CLAP):
+
+- **Started by hand or by API only** (GitHub: `workflow_dispatch`), so a
+  cloud session starts it with a REST call
+  (`POST repos/<owner>/<repo>/actions/workflows/<file>/dispatches`). It
+  can be dispatched only once the file is on the base branch, so this
+  pull request merges before the first check that needs it.
+- **Inputs:** the preview's address, the test account to use (or none),
+  the check script to run (a path on the branch), and any one-time access
+  link the preview needs (Vercel previews sit behind a login: a share
+  link from the hosting's tools, masked in the log).
+- **A small runner script** that refuses every host but the project's
+  own previews (never production), signs in through the app's own login
+  form or test-login helper with the secret, runs the check, and prints
+  one plain line per step to the job log (`CHECK PASS | <step> | <url>`
+  or `CHECK FAIL | <step> | <reason>`, plus the page's text on a
+  failure). Exits non-zero on any failure. Screenshots go to the run's
+  artifacts.
+- **Check scripts** that the phase writes: one step per acceptance
+  criterion, using a real browser (Playwright with the runner's own
+  Chrome keeps it light: no full install of the app). Clicking and
+  filling forms is fine; it writes only to the test database, through
+  the app, as the test account.
+- **The secret reaches only the step that signs in**, the workflow has
+  read-only repository permissions, and the job has a short timeout.
+- **Claude reads the result itself**: it finds the run
+  (`actions/workflows/<file>/runs?branch=<branch>`), waits, and reads the
+  job log (`actions/jobs/<id>/logs`); job logs are readable from a cloud
+  session even where artifacts are not. The run's address is the
+  evidence.
+- **Each run costs CI minutes**: one run per batch of checks, never one
+  per small step.
+
+Prove it before writing it down: run it once on a preview, as each test
+account, and read the `CHECK PASS` lines. Before the merge it cannot be
+dispatched yet, so the trial uses a temporary copy started by a push to
+the branch, removed in the pull request's last commit; after the merge,
+one dispatch by API confirms the real path. Then fill the adapter's
+"Signed-in checks" line with the exact steps.
+
 **A safe place to run the app.** The local dev server pointed at the
 development database, or preview deployments with Preview env
 variables. Claude records how to start it and its URL.
@@ -246,7 +299,10 @@ real database: never assume it from silence.
 
 - Update the adapter's `### Ready for /drive` lines and the "Real-app
   checks" line: how to start the app, its URL, which database it uses
-  (name the development project, never a key), how to log in.
+  (name the development project, never a key), how to log in. Fill the
+  "Signed-in checks" line with how Claude signs in by itself from each
+  place it runs (a login helper here, a CI job from the cloud) and the
+  exact steps to start one and read its result.
 - Set the adapter's "Test database" line to `separate: <name>`,
   `real database, own risk: accepted by <owner> on <date>`, or
   `missing`.

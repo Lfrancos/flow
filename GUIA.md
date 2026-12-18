@@ -121,7 +121,8 @@ habla en tu idioma.
 - **Para qué:** que Claude pueda trabajar solo y sin riesgo.
 - **Qué hace Claude:** te acompaña a montar lo que falta: acceso a
   GitHub desde tu computador y desde la nube, una base de datos de
-  desarrollo, un usuario de prueba, un lugar seguro para abrir la
+  desarrollo, un usuario de prueba con el que Claude entra solo (también
+  desde la nube, sin ver la contraseña), un lugar seguro para abrir la
   aplicación y, si tu producto cambia la estructura de la base de datos
   real, un botón para aprobar esos cambios desde el celular. También te
   propone los arreglos para que las revisiones automáticas no gasten de
