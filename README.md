@@ -147,8 +147,13 @@ Hay dos formas de trabajar.
 
 La entrevista termina en su propio chat: Claude guarda el plan y te pide
 abrir un chat nuevo. Ahí escribes `/drive` y Claude se encarga del resto.
-Divide el plan, construye cada parte, la prueba, la revisa y la publica,
-una tras otra, sin que estés presente.
+Divide el plan, construye una parte, la prueba, la revisa y la publica,
+sin que estés presente.
+
+Cada chat de `/drive` hace una sola parte (una fase) y se detiene. Al
+final te deja una línea: abre un chat nuevo y escribe `/drive` otra vez
+para la parte siguiente. Así cada chat empieza liviano y no arrastra todo
+lo anterior, que es lo que más gasta.
 
 Solo se detiene si necesita algo tuyo, y en ese caso te manda un aviso
 con la pregunta y su recomendación. Cuando termina te cuenta qué quedó
@@ -306,8 +311,9 @@ aplica a un proyecto va en su Workflow Adapter.
 - Las revisiones que frenan un merge son los tests, `verify` en la
   aplicación real, la revisión de código en dos ejes y el CI, todas
   sobre el último commit. Claude hace squash merge con `gh`.
-- `/drive` corre cada paso en un subagente nuevo y maneja un plan por
-  chat. Normalmente la inicia una persona. Solo se puede programar en
+- `/drive` corre cada paso en un subagente nuevo y hace una sola fase
+  por chat; la fase siguiente empieza en un chat nuevo, para que el
+  contexto (y el gasto de tokens) no crezca fase tras fase. Normalmente la inicia una persona. Solo se puede programar en
   horario si el adapter nombra un chequeo de arranque ("Unattended
   runs") que impida dos ejecuciones al mismo tiempo.
 - Requiere git 2.38 o más nuevo y Node 18 o más nuevo.

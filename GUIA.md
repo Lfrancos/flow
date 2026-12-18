@@ -106,11 +106,13 @@ habla en tu idioma.
 
 - **Para qué:** no tener que ir paso a paso.
 - **Qué hace Claude:** toma el primer plan de la lista y hace dividir,
-  construir, probar, revisar, pasar por el probador y publicar, fase tras
-  fase, sin que estés en el chat. Antes de empezar revisa que tenga lo
+  construir, probar, revisar, pasar por el probador y publicar una fase,
+  sin que estés en el chat. Cada chat hace una sola fase: al terminar te
+  pide abrir un chat nuevo y escribir `/drive` para la siguiente. Así no
+  se acumula todo en un chat y gasta muchos menos tokens. Antes de empezar revisa que tenga lo
   que necesita; si falta algo, te lo dice y te da opciones.
-- **Cuándo se detiene:** cuando el plan termina o cuando necesita algo
-  tuyo.
+- **Cuándo se detiene:** al terminar su fase, cuando el plan termina o
+  cuando necesita algo tuyo.
 - **Para ensayar:** `/drive dry run` solo te dice qué plan tomaría y por
   qué, sin hacer nada.
 
