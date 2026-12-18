@@ -7,9 +7,10 @@ description: End-of-chat close-out. Writes the session into the active plan's Ph
 
 The last thing in every chat. A chat does one step (align, slice, build a
 phase, verify it, review it, test it, or ship it), then wraps. A `/drive`
-chat the owner started runs many steps, each in a sub-agent, and wraps
-once at the end (the `drive` skill's step 6). An unattended drive runs no
-`/wrap`. The next chat starts with `/resume` and reads only what this
+chat the owner started runs the steps of one phase, each in a sub-agent,
+and wraps once at the end (the `drive` skill's step 6); its last line is
+drive's handoff line, which names `/drive` when a phase is left, in place
+of the `/resume` line below. An unattended drive runs no `/wrap`. The next chat starts with `/resume` and reads only what this
 step wrote into the repository.
 
 ## 1. Write it down

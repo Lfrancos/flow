@@ -1,6 +1,6 @@
 ---
 name: park
-description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and hands over: a drive run stops (one plan per chat), and a chat names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
+description: Park a piece that cannot go on without the owner (a product question, or an owner step such as a credential or an action in an external account). Writes the question, the recommendation and what each answer leads to into the plan, marks its status line and board row as parked, commits and pushes the work, sends one notification, and hands over: a drive run stops (one phase per chat), and a chat names the next plan in the queue. Every step skill calls it instead of asking mid-step. Use when a step hits something only the owner can decide or do, or when the user runs /park.
 ---
 
 # Park
@@ -130,7 +130,7 @@ The step ends here for this piece. Do not keep building around the
 question.
 
 - When a driver is running, hand back to it: `drive` stops the run,
-  since it drives one plan per chat, and its final message names the
+  since it drives one phase per chat, and its final message names the
   top row of Now that is not parked, read from the newest copy of each
   plan as `/resume` does (the base branch may not show a park made on a
   branch yet), for a new chat to take.

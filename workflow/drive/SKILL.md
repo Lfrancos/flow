@@ -1,21 +1,27 @@
 ---
 name: drive
-description: Hand Claude the whole job. Takes the top plan of the board's Now queue that it can take and runs every step for it - slice, build, verify, review, tester and ship, merge and production check included - each step in a fresh sub-agent, phase after phase, without the owner in the chat. Stops when that plan is done, or when something needs the owner (a question only they can answer, a key, a look before it goes live), or a phase gets stuck or is reverted. Use when the user runs /drive, says "run the queue", "do it all", "take it from here" or "drive <plan>", "corre la cola", "hazlo todo", "encárgate desde aquí". "/drive dry run" names the piece it would take and why, then stops.
+description: Hand Claude the whole job. Takes the top plan of the board's Now queue that it can take and runs every step for it - slice, build, verify, review, tester and ship, merge and production check included - each step in a fresh sub-agent, without the owner in the chat. Runs ONE phase per chat, then stops and hands over to a new chat for the next phase, so no chat grows past one phase. Also stops when something needs the owner (a question only they can answer, a key, a look before it goes live), or a phase gets stuck or is reverted. Use when the user runs /drive, says "run the queue", "do it all", "take it from here" or "drive <plan>", "corre la cola", "hazlo todo", "encárgate desde aquí". "/drive dry run" names the piece it would take and why, then stops.
 ---
 
 # Drive
 
 The driver of the workflow. The owner aligns once, in writing; this skill
 does everything after that: slice → build → verify → review → tester →
-ship, one phase at a time, until the plan is done. It writes no code
-itself. Each step runs in a fresh sub-agent with its own context, and
-drive keeps only each step's result. The step skills do the work and
-keep their own gates; ship alone merges, under its own rules.
+ship, for one phase per chat. It writes no code itself. Each step runs
+in a fresh sub-agent with its own context, and drive keeps only each
+step's result. The step skills do the work and keep their own gates;
+ship alone merges, under its own rules.
 
-**One plan per chat.** A run drives the phases of one plan only. When
-that plan has no phase left it can take, the run stops; the next plan
-starts in a new chat (or the next unattended run). A drive chat the
-owner started runs many steps and still ends with `/wrap` (step 6).
+**One phase per chat.** A run takes one phase of one plan, from that
+phase's next step to its end (merged, waiting on the owner, parked,
+stuck or reverted), and stops. Every step result, review round and fix
+round stays in the chat that ran it, so a chat that went on to a second
+phase would carry the first one's whole history into every later step
+and spend far more tokens. The next phase always starts in a new chat
+(the handoff of step 6), or in the next unattended run. Fix rounds of
+the same phase stay in its chat. A plan with no phase list yet is sliced
+in the same run as its Phase 1. A drive chat the owner started still
+ends with `/wrap` (step 6).
 
 **The owner's time.** Drive never stops to ask something the owner
 cannot judge. A technical choice is decided and logged. Only three
@@ -51,8 +57,7 @@ check cannot see it. Once step 2 has put a piece on its branch, and
 before step 4, the run claims the queue as the adapter says (usually an
 empty commit pushed on that branch, `chore(workflow): unattended run
 takes <plan> Phase N`). A claim that fails stops the run, with the
-error. Each piece of a run claims again, since a branch reset to the
-base after a merge holds nothing.
+error. A run takes one phase, so it claims once.
 
 An unattended run asks nobody anything: what would be a question to the
 owner parks the piece. It skips step 0b, runs no `/wrap`, and its final
@@ -120,11 +125,10 @@ answer: do not ask again. Its rules still hold in every step.
 ## 1. Pick the piece
 
 Walk the board's Now rows in order. With `/drive <plan>`, look at that
-plan's row only, with the same checks, and stop after that piece. Once
-the run has taken a plan, every later pass looks at that plan's row
-only: a row it cannot take ends the run, and the rows below it wait for
-a new chat. A named plan keeps every blocker, including one another
-plan's phase puts on it.
+plan's row only, with the same checks. The run takes the first piece it
+can, one phase, and no other: the rows below it and the plan's later
+phases wait for a new chat. A named plan keeps every blocker, including
+one another plan's phase puts on it.
 
 For each row read the newest copy of its plan: the status line, the
 phases not done with their "Blocked by" lines, the Open questions and
@@ -183,12 +187,11 @@ branch, whatever the plan names, and it holds one piece at a time:
   draft PR with the old PR's title and body plus "Replaces #N", and only
   then closes the old PR with a comment naming the new one, so the work
   always has an open PR. Ship's step 6d runs before that push.
-- After a MERGED piece, reset the assigned branch to the base before the
-  next piece (a force-with-lease push is fine: it holds only merged
-  history), so the next PR's diff holds only the next piece. If the push
-  is refused, the run stops (step 6).
-- After a piece that ends in anything but MERGED, the run stops (step
-  6): the next piece would land in that piece's PR.
+- The run ends after its one piece (step 6), so a merged piece's branch
+  is never reused for the next phase in this chat. The next chat's run
+  starts from its own branch (or, when it is handed the same assigned
+  branch, resets it to the base first: a force-with-lease push is fine,
+  it holds only merged history).
 
 Once the piece is on its branch, an unattended run claims the queue from
 it before step 4 (the claim, above).
@@ -197,7 +200,8 @@ it before step 4 (the claim, above).
 
 A plan can wait in the queue while other pieces merge. Before each
 piece's first step in this run, a piece already in flight included,
-check the plan's facts against the code on the base branch:
+check the plan's facts against the code on the base branch (a run takes
+one piece, so this runs once per chat):
 
 - every path in Current State and in the next phase still exists, or
   git history shows where it moved;
@@ -304,7 +308,7 @@ stops the piece as stuck.
   step that failed>`, pushed, then step 6. No notification: a stuck
   piece needs no answer from the owner, and `/resume` shows it.
 - **MERGED:** ship merged and its check after the merge passed. The
-  phase is done.
+  phase is done, and so is this run (step 6).
 - **REVERTED:** the production check failed. Ship put it back, or left
   the revert for the owner. Send its notification and stop the run: the
   owner sees it before the next merge. The next run takes a reverted
@@ -321,16 +325,26 @@ instead). Without such a tool here either, put each line under
 "Notification to send" in the final message, unchanged; an unattended
 run puts them first. Routine progress sends nothing.
 
-## 6. Next, or stop
+## 6. Stop and hand over
 
-After a MERGED piece: `git fetch origin --prune`, re-read the board, and
-go back to step 1 for the same plan's next phase. Stop instead:
+The run always stops after its one piece, whatever the result: MERGED,
+WAITING, PARKED, stuck or REVERTED, or no row left in step 1. Never go
+back to step 1 in this chat, not even for the same plan's next phase.
 
-- when the plan has no phase left that step 1 can take (it is done, or
-  every phase left is parked, blocked or waits on the owner); never take
-  another plan's row in the same run;
-- after a WAITING, PARKED, stuck or REVERTED piece;
-- after the one piece of `/drive <plan>`.
+**The handoff.** After a MERGED or WAITING piece, `git fetch origin
+--prune` and read the newest copy of the plan and the board, as step 1
+does, to name what the next run would take. The handoff is one line,
+the last of the final message:
+
+`Next: open a new chat and type /drive (<plan>: Phase N+1 <step>)`
+
+When nothing is left to take: `Next: open a new chat and type /resume`.
+
+Where the session itself can start a new chat or thread for the owner
+(for example a project coordinator that opens threads, or a tool that
+starts a new session), it may ask for one that starts with `/drive` and
+the handoff line, and nothing else from this chat. It never continues
+the next phase in this chat, and never by a sub-agent of this chat.
 
 Final message, short, in the adapter's plain language for the owner:
 
@@ -339,7 +353,7 @@ Final message, short, in the adapter's plain language for the owner:
   what; a question for him; stuck; reverted);
 - anything he needs to do, most blocking first, at most three;
 - notifications sent, or the lines still to send;
-- what a new chat's `/drive` would take next;
+- the handoff line (above), last;
 - when the plan asks for it (a run measured for a retro): for each
   piece, the number of sub-agents and the wall time.
 
