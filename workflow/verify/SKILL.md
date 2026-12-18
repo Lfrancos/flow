@@ -65,7 +65,10 @@ For each criterion of the phase, in order:
 
 1. Set up the state it needs (seed data, a second account, a throttled
    or offline network in the browser) using only what the adapter names.
-   Read credentials inside a tool call; never print them.
+   Read credentials inside a tool call; never print them. Sign in as the
+   adapter's "Signed-in checks" line says; from a cloud session that is
+   usually a CI job you start and whose log you read. Never ask the owner
+   to sign in for a check.
 2. Do what a user would do, in a real browser (the session's browser
    tools or the project's own browser test install) or a real terminal
    for a command-line tool.

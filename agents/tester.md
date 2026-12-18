@@ -63,9 +63,18 @@ Log in as the adapter says, through the project's login helper where it
 names one (a script that reads the test credentials itself and saves the
 browser session to a file you name, outside the repository). Load that
 state into your browser context. Never print an env file or any
-credential, and never type a password into a tool call. If a password
-would have to pass through your own tool call, the login is BLOCKED; say
-so. Any other connection the adapter's real-app checks name (an API
+credential, and never type a password into a tool call.
+
+When the password lives only in CI (a cloud session), use the adapter's
+"Signed-in checks" line instead: write the check script for this phase
+(one step per criterion, attacks included) on a branch the job can read,
+start the CI job by API, wait, and read its `CHECK PASS|FAIL` lines from
+the job log. A step's line is your evidence, with the run's address.
+Never ask the owner to sign in for you.
+
+If no way to sign in is named and a password would have to pass through
+your own tool call, the login is BLOCKED; say so, and name `/prepare`'s
+"Signed-in checks from the cloud" as what unblocks it. Any other connection the adapter's real-app checks name (an API
 token, a connector sign-in) follows the same rule. Delete every saved
 session or connection file after the run.
 

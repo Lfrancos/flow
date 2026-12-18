@@ -196,7 +196,10 @@ Para trabajar solo y sin riesgo, Claude necesita estas cosas:
 - **Una base de datos de desarrollo**: una copia aparte, con datos
   inventados, para no tocar los datos reales de tus clientes.
 - **Un usuario de prueba**, para entrar a tu aplicación sin usar tu
-  contraseña.
+  contraseña. Claude entra con él solo, también desde la nube: si la
+  contraseña está guardada en GitHub, donde Claude no la ve, un robot de
+  GitHub entra por él, hace la prueba y le cuenta qué vio. Así Claude no
+  te pide que entres tú a probar.
 - **Un lugar seguro donde abrir la aplicación.**
 - **Un botón de aprobación para tu base de datos real**, si tu producto
   cambia su estructura. Así esos cambios no esperan tu computador.
