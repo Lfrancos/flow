@@ -236,6 +236,7 @@ runs everything at once. Any doubt runs everything. The job needs:
 ```yaml
 permissions:
   contents: read
+  pull-requests: read    # ci-scope.mjs finds the PR a merge commit came from
   statuses: write        # ci-scope.mjs saves the tested tree as a commit status
 steps:
   - uses: actions/checkout@v5

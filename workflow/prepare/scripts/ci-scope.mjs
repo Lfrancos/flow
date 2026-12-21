@@ -31,7 +31,8 @@
  * that really ran everything.
  *
  * The workflow needs `fetch-depth: 2` on checkout (the merge commit and its
- * parents), `permissions: statuses: write` for `record`, and
+ * parents), `permissions:` `pull-requests: read` for `decide` and
+ * `statuses: write` for `record`, and
  * `GITHUB_TOKEN` in the step's environment. Docs folders can be changed
  * with `CI_DOCS_DIRS` (comma-separated, default below).
  */
