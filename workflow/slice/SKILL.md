@@ -1,6 +1,6 @@
 ---
 name: slice
-description: Cut an aligned plan into phases that each fit one fresh session, can be demoed on their own and declare what blocks them, then write them into the plan's Implementation Plan without waiting for approval. Use when the user runs /slice, asks to slice or break up a plan ("divide el plan"), or when a board item says "next: slice". Writes the phase list only; never builds.
+description: "Cut an aligned plan into phases that each fit one fresh session, can be demoed on their own and declare what blocks them, then write them into the plan's Implementation Plan without waiting for approval. Use when the user runs /slice, asks to slice or break up a plan (\"divide el plan\"), or when a board item says \"next: slice\". Writes the phase list only; never builds."
 ---
 
 # Slice
@@ -64,6 +64,10 @@ Each phase is a **vertical slice**:
     rule reserves for the owner, and no money or time arithmetic;
   - it satisfies at most three criteria, and its code change should stay
     under about 150 lines outside tests.
+
+For a user-facing phase use the task and end result as the demo. Assign
+its usability checks to the phase, including the way back or the handoff
+to another role where relevant. Keep them on small phases too.
 
 Do not cut finer than the work needs. Every phase pays a fixed cost
 whatever its size: a PR, a full CI run, a review round, a tester run, a

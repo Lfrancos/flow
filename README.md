@@ -165,6 +165,7 @@ Un chat hace un solo paso y termina con `/wrap`.
 
 | Escribes | Claude hace esto |
 |----------|------------------|
+| `/ux-audit` | Recorre la aplicación o una tarea, señala posibles tropiezos y compara dos caminos cuando hay una decisión de diseño. No cambia el producto |
 | `/align` | La entrevista. Te hace preguntas, te pide la imagen si la hay, te muestra un dibujo de lo que entendió, escribe el plan y cierra el chat |
 | `/slice` | Divide el plan en partes pequeñas |
 | `/build` | Construye una parte y toma la foto del "antes" |
@@ -174,6 +175,11 @@ Un chat hace un solo paso y termina con `/wrap`.
 | `/ship` | Confirma que todo pasó, te muestra el antes y el después, y lo publica |
 | `/wrap` | Guarda lo que hizo en el chat |
 | `/prepare` | Te acompaña, paso a paso, a dejar listo lo que Claude necesita para trabajar solo |
+
+Prueba con `/ux-audit ¿Puede alguien que llega por primera vez cambiar
+la fecha de una reserva y saber si quedó guardada?` También puedes pedir
+una revisión de toda la aplicación. En los cambios de pantalla habituales,
+`/align` ya incluye la revisión de la tarea. No tienes que pedirla aparte.
 
 No tienes que memorizar el orden. `/resume` siempre te dice cuál sigue.
 

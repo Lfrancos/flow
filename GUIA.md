@@ -20,6 +20,27 @@ habla en tu idioma.
   plan o traer algo nuevo o urgente. Si traes algo nuevo, lo pone en la
   lista sin que se pierda lo demás.
 
+### `/ux-audit` — ¿se entiende cómo usarlo?
+
+Prueba con `/ux-audit toda la aplicación` o escribe una meta como
+`/ux-audit quiero cambiar mi reserva y comprobar la nueva fecha`.
+
+Claude empieza donde empezaría esa persona. Te muestra qué vio primero,
+dónde se escondía una acción, qué pasos sobraban y cómo supo que terminó.
+Si una página cumple dos funciones que compiten, te explica quién gana y
+quién pierde al darle más espacio a una. Separa lo que comprobó en la
+aplicación de lo que dedujo del código y de lo que falta probar con gente.
+
+Si hay dos formas razonables de organizar el trabajo, prepara dos bocetos
+que puedes probar con el mismo ejemplo. Te recomienda uno o conservar lo
+que tienes. Tú eliges la dirección. La revisión termina ahí, sin cambiar
+la aplicación.
+
+Al trabajar con `/align`, Claude ya tiene en cuenta la tarea afectada.
+Un arreglo pequeño lleva una comprobación corta. Cuando cambia el
+recorrido, comparan las opciones antes de construir. Al final ves cuánto
+trabajo le toma a la persona y cómo sabe que terminó.
+
 ### `/align` — la entrevista
 
 - **Para qué:** ponerse de acuerdo antes de construir, una sola vez y por

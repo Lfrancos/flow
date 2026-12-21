@@ -94,6 +94,14 @@ Then the plan's Testing Checklist items for this phase, the same way, and
 a look at the browser console and server log for errors the phase may
 have caused.
 
+For a changed user task, replay the plan's start through the visible
+result. Check discoverability at rest, the relevant input methods,
+recovery and the neighboring task. Compare the actual sequence and
+effort with build's baseline. Explain added steps. Record this in the
+Testing Checklist with the evidence, including unavailable comparisons.
+Label this guided. Grade the agreed criteria and checks. Keep new ideas
+separate from failures.
+
 ## 3. Write the report
 
 `<evidence folder>/<YYYY-MM-DD>-<plan-slug>-verify.md`. If one already

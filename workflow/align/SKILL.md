@@ -100,6 +100,23 @@ already answers:
    first?" Record the answer.
 9. What the owner wants to try once it is live.
 
+### Before sketching a user-facing change
+
+Use the project's design rules first. In Current State name the role,
+the reason for coming, the first useful result, the current path and
+what must remain easy. Mark assumptions. If two jobs compete for the
+screen, ask which decision comes first and show the tradeoff. For a
+small fix a sentence and one observable check are enough.
+
+For a new journey, navigation change, crowded screen or uncertain
+direction, use the comparison in `.claude/skills/ux-audit/SKILL.md` §5 if listed
+in `.claude/skills/.flow.json`. Compare two clickable rough paths with
+the baseline, using the same task and data. If there is no existing path, say so. Show where
+each helps or hurts. Respect a direction already selected, project rules
+on fidelity and an explicit request for words only. Use the playback
+below to confirm the choice. Keep alternatives separate from approved
+pictures. A sketch is a design proposal, never proof of usability.
+
 ### The picture
 
 A sentence and a picture often disagree, and the picture is what the
@@ -145,7 +162,9 @@ The playback has two parts, in one message:
      work touches, as many as it really needs and no more: one picture
      when one screen changes, several when it spans several. Each with
      the real labels, buttons and example data from the interview, in the
-     product's look where the code shows it (its colours, fonts, layout).
+     product's look where the code shows it (its colours, fonts, layout)
+     unless the project calls for rough sketches. Reuse the selected
+     sketch when it already covers the screen.
      Open with the map, in plain words: "I'll add this card here, change
      this page there, and create this new page", then one picture per
      item, in that order, each titled with where it lives in the app. A
@@ -185,6 +204,11 @@ section.
   someone who did not build it. For each one, check the code and confirm it
   fails today; if one already passes, it is not a criterion, so drop or
   rewrite it.
+- For changed user tasks write a neutral task prompt, start state and
+  observable end result. Put new behavior in the criteria and existing
+  behavior to protect in the Testing Checklist. Include the neighboring
+  task most at risk, relevant input methods and any agreed bounds on
+  effort. Record the chosen direction and why in Decisions.
 - **Test seams**: where automated tests go, following the adapter's test
   rules.
 - **Implementation Plan**: leave the line "To be sliced." The slice step

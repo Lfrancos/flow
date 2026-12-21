@@ -106,6 +106,13 @@ For each criterion, in order:
 
 Then the Testing Checklist items for this phase, the same way.
 
+For a changed user task, including a small phase that skipped verify,
+record the path from the planned starting state to visible confirmation,
+how to find the action, effort and the adjacent task in the checklist.
+Try relevant pointer, touch and keyboard paths. Note regressions and
+separate suggestions from failures of agreed checks. Having seen the
+plan, you are a guided tester. Never claim a fresh first-use result.
+
 ## 6. Write the report
 
 At the report path you were given (usually
