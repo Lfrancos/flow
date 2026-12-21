@@ -60,6 +60,13 @@ and since which commit, and go on with the rest. If that changes what the
 owner decided (the criterion was the point of the phase), park the phase
 with the `park` skill.
 
+**For a user-facing task** read the project's design rules and the
+plan's task, approved picture and Testing Checklist. At the starting
+commit record the existing path, how the action is discovered, effort
+and confirmation alongside the before evidence. Mark missing evidence
+or a new path honestly. For older plans infer the task from the criteria
+and log it. Follow the existing stop rules for unresolved product choices.
+
 **The "before" pictures.** For each criterion a person can see, and
 where the adapter names a safe place to run the app, open the screen it
 is about at this starting commit and save a screenshot as
@@ -146,6 +153,13 @@ creates. Refactoring for cleanliness belongs to the review step.
   risk to try. A doubt that is only technical, such as whether a query
   is fast enough, still goes to the Phase Log's real-app checks.
 - Follow the project's rules in `AGENTS.md`.
+
+For UI changes, check the planned task in context, including the
+adjacent task, on the applicable devices and input methods. Reuse
+the project's design review at its required stage. When the project
+requires a separate fresh attempt and a worker cannot launch one,
+flag it to the coordinating session to run at that stage. Do not treat
+a guided check as a first-time test.
 
 ## 5. Docs in the same commit
 

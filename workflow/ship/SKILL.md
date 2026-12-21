@@ -104,6 +104,11 @@ code.
   picture build saved and the "after" picture verify or the tester
   saved, side by side, from the phase's evidence folder. If one is
   missing and a safe place to run the app exists, take it now.
+- **User-facing task:** beside the pictures, say what the person can
+  accomplish now, the observed before and after path or effort, and
+  what remains untested. Distinguish guided checks, independent agent
+  attempts and human evidence. Never infer ease of use from a screenshot.
+
 - **What changed that cannot be photographed:** one plain sentence each
   ("the monthly report now adds up hours past midnight correctly; I
   checked it with three cases").

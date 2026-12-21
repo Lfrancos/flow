@@ -261,6 +261,16 @@ A build brief after a FAIL says it is a fix round and names the report.
 Criteria that this branch's own commits already meet are not plan drift,
 and the fix commit is `fix(<area>): <plan> phase N, <what>`.
 
+**First use.** If the project or plan calls for an independent
+discoverability check, coordinate it here at the required stage, even
+on a small phase. Reuse an equivalent local check on the same UI. A
+worker cannot start another agent. Give a fresh session only the safe
+test access allowed by the adapter, role, starting state and neutral
+outcome. No plan, source or suggested clicks. Record first action,
+wrong turns, help and outcome as agent evidence in the phase's test
+record. If unavailable, report that gap under the existing check rules.
+The regular tester still gets its usual brief.
+
 **The review loop.** Sub-agents cannot start sub-agents, so drive runs
 the `review-loop` skill's step 1 itself: it starts the two reviewers
 (standards and spec) in parallel, with the briefs that skill gives. Then
