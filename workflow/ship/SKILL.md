@@ -143,7 +143,9 @@ Run the docs check, push, then mark the PR ready (`gh pr ready`).
 From here on every push to the PR runs CI again, which costs minutes
 where the adapter's "Paid runs" line says so: commit the docs, triage
 and description fixes that come later, then push them together, once,
-not commit by commit.
+not commit by commit. A push while a run is still going cancels it and
+pays for both: wait for CI and the automated review to finish, then
+answer everything they found in one push.
 Rewrite its description, following the repository's PR template if it
 has one: what the user gets, the before and after pictures (as image
 links to the files at the head commit), the criteria with their results,
@@ -261,6 +263,16 @@ anything, never push to the base branch directly. The merged branch is
 finished: never commit to it again. Then run section 6 at once.
 
 ## 6. After the merge: the production check
+
+**First, the base's own CI run**, where the project has CI. Read the
+run the merge commit started on the base branch. When the base did not
+move after the PR's last run, the job skips its steps ("PR #N passed CI
+on exactly this code") and is green in seconds. When another PR merged
+in between, it runs everything on the two together. Wait for it. A red
+run means the base is broken by the mix of both changes: fix it now, in
+a new PR that goes ahead of every other piece, and tell the owner in
+one line which two PRs collided. Do not start or merge anything else on
+a red base.
 
 Only for a merge this step made (the `Merged-by: agent` line). A merge
 the owner made himself gets no check and no undo from Claude. With no

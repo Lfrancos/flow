@@ -74,7 +74,8 @@ not found in the code: check it. -->
   minutes; CI minutes beyond the plan's free allowance are billed"; or
   "none">. Claude runs a paid thing only when a check needs it: one
   preview per batch of changes, a ready PR's commits pushed together,
-  once, and no run repeated on code that already passed it.
+  once, small fixes from the same chat in one PR, and no run repeated on
+  code that already passed it.
 - **Tester:** <"the `tester` agent (`.claude/agents/tester.md`), after
   the review loop", or "none: verify runs again after a review fix">.
 - **Design rules:** <the file every visual change follows, or "none">.
@@ -192,8 +193,9 @@ both. `/prepare` walks the owner through any line that is missing.
 - CI that runs tests, lint and build on every PR:
 - Paid runs kept to what a check needs: CI skips draft PRs, cancels a
   run when a newer push to the same PR arrives, caches dependencies and
-  the build, runs the docs check alone for a docs-only change, and does
-  not repeat the tests on a merge whose code its PR already passed;
-  previews build only when asked for:
+  the build, runs the docs check alone for a docs-only change, and on a
+  merge runs in full only when the code differs from what its PR passed
+  (flow's `ci-scope.mjs`; the base's run is never dropped or made
+  nightly); previews build only when asked for:
 - A production approval gate, if the product changes its database's
   structure (Claude starts it once the owner approves from his phone):

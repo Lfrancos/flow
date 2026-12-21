@@ -148,7 +148,9 @@ path you chose:
 - **Small, no plan:** a bug with an obvious fix, a typo, one session of
   mechanical work. Add it to the board's loose ends with today's date,
   then do it, following the adapter's rules: a branch, a test for the
-  change, a PR. It merges as the adapter's "Small fixes" line says, and
+  change, a PR. Several small fixes asked for in the same chat travel
+  in one branch and one PR, a commit each: every PR pays its own CI run
+  and its own merge, so five fixes in five PRs cost five times as much. It merges as the adapter's "Small fixes" line says, and
   never when it touches a sensitive area; with no such line its PR waits
   for the owner's go-ahead.
 - **A change to an existing plan:** open that plan, record the change as a
