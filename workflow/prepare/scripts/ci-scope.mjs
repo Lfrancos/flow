@@ -5,6 +5,11 @@
  * place. It never drops a check: it only skips a repeat, and any doubt (git
  * fails, the GitHub API fails, something looks odd) runs everything.
  *
+ * Two things fail the step instead, loudly, so nobody mistakes them for a
+ * skip: this file missing from the checkout (a project that removed flow, or
+ * a flow version that moved it: fix the path in the workflow), and Node
+ * unable to start it (a Node older than 18, which has no `fetch`).
+ *
  *   node .claude/skills/prepare/scripts/ci-scope.mjs decide >> "$GITHUB_OUTPUT"
  *   node .claude/skills/prepare/scripts/ci-scope.mjs record [--full]
  *

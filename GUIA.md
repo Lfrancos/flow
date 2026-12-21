@@ -103,6 +103,11 @@ trabajo le toma a la persona y cómo sabe que terminó.
   muestra el antes y el después, lo publica y comprueba que tu aplicación
   siga funcionando. Si después de publicar algo falla en producción,
   deshace su propia publicación.
+- **Las pruebas no se pagan dos veces:** si lo que se publica es
+  exactamente lo que ya pasó las pruebas, no se repiten. Si otro cambio
+  entró en el medio, se corren completas en ese momento, sobre los dos
+  cambios juntos. Si ahí fallan, Claude lo arregla antes de publicar
+  cualquier otra cosa y te cuenta qué dos cambios chocaron.
 - **Cuándo se detiene:** si falta algo que solo tú puedes hacer o ver, o
   si todavía no hay luz verde. Puedes darla escribiendo "publícalo" o
   "merge".

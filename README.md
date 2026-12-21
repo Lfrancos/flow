@@ -317,7 +317,9 @@ aplica a un proyecto va en su Workflow Adapter.
   decide si un PR es solo documentación y si un push a la rama principal
   trae exactamente el código que su PR ya pasó (compara el hash del
   árbol de git, guardado como estado del commit). Ante cualquier duda
-  corre todo. Sus pruebas: `node --test tests/ci-scope.test.mjs`.
+  corre todo. Sus pruebas: `node --test tests/ci-scope.test.mjs`, que
+  también corren solas en cada PR de este repositorio
+  (`.github/workflows/test.yml`; gratis, el repositorio es público).
 - Pasos por tamaño: `slice` marca cada fase `small` o `full`; una fase
   pequeña se salta `verify` y el probador es su prueba real.
 - Después de su propio merge, `ship` revisa producción (el deploy y los
