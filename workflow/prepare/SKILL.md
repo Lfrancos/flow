@@ -217,11 +217,50 @@ only drops a repeat:
 - A `concurrency` group per PR with `cancel-in-progress` for pull
   requests, so a newer push stops the older run.
 - The package manager's cache and the framework's build cache.
-- A docs-only change runs the docs check alone.
-- A push to the base that is a squash merge of exactly the code its
-  PR's head passed CI on (same tree, newest run of the job passed)
-  skips the tests and lint; any doubt runs everything. Keep the build
-  where it refreshes a cache that PRs restore.
+- A docs-only change runs the docs check alone (or nothing, in a
+  project with no docs check).
+- A push to the base runs the job in full only when its code differs
+  from what its PR passed CI on. Never drop the base's run outright, and
+  never move it to a nightly run: two PRs that pass alone can break
+  together, and that must show on the merge, not a day later.
+
+The last two are flow's own script, so no project writes them again:
+`.claude/skills/prepare/scripts/ci-scope.mjs` (its header has the
+rules). A PR run tests the merge of the branch into the base; as its
+last step it saves that merge's tree hash on the PR's head commit. A
+push to the base compares its own tree hash with the saved one: equal
+means the same code, byte for byte, and the job skips its steps;
+different means another PR reached the base in between, and the job
+runs everything at once. Any doubt runs everything. The job needs:
+
+```yaml
+permissions:
+  contents: read
+  statuses: write        # ci-scope.mjs saves the tested tree as a commit status
+steps:
+  - uses: actions/checkout@v5
+    with:
+      fetch-depth: 2     # the merge commit and its parents
+  - uses: actions/setup-node@v5
+    with: { node-version: 22, cache: npm }
+  - name: Decide scope
+    id: scope
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    run: node .claude/skills/prepare/scripts/ci-scope.mjs decide >> "$GITHUB_OUTPUT"
+  # every later step:
+  #   if: steps.scope.outputs.docs_only != 'true' && steps.scope.outputs.already_tested != 'true'
+  - name: Record what passed
+    if: github.event_name == 'pull_request'
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    run: node .claude/skills/prepare/scripts/ci-scope.mjs record --full
+```
+
+Pass `--full` only from a run that really ran every check: a project
+with its own wider docs-only rule leaves it out on its shortened runs.
+A red run on the base is a broken base: the session that merged fixes
+it before anything else merges (the `ship` skill, step 6).
 - Previews built only when asked for (Vercel: an ignore command that
   builds a preview only for a commit marked as the adapter says), when
   the owner agrees, since it changes how he sees work in progress.

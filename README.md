@@ -242,7 +242,12 @@ necesita:
 - **Los cambios a un PR listo se suben juntos**, una vez, porque cada
   subida vuelve a correr las revisiones.
 - **Nada se repite sobre código que ya pasó.** Si un PR ya pasó las
-  pruebas y entra igual a la rama principal, no se vuelven a correr.
+  pruebas y entra igual a la rama principal, no se vuelven a correr. Si
+  otro PR entró en el medio, sí corren, completas y en ese mismo
+  momento: dos cambios que pasan solos y se rompen juntos se detectan
+  al publicar, nunca al día siguiente.
+- **Los arreglos pequeños de un mismo chat van en un solo PR**, porque
+  cada PR paga su propia revisión y su propia publicación.
 
 `/flow:setup` anota en el Workflow Adapter qué cuesta plata en tu
 proyecto (la línea "Paid runs") y qué le falta a tu CI para no
@@ -308,6 +313,11 @@ aplica a un proyecto va en su Workflow Adapter.
 - `.github/workflows/flow-update.yml` (plantilla en
   `skills/setup/templates/`) corre el instalador cada semana y abre un
   PR `chore/flow-update` cuando hay cambios.
+- `workflow/prepare/scripts/ci-scope.mjs` es la regla de CI compartida:
+  decide si un PR es solo documentación y si un push a la rama principal
+  trae exactamente el código que su PR ya pasó (compara el hash del
+  árbol de git, guardado como estado del commit). Ante cualquier duda
+  corre todo. Sus pruebas: `node --test tests/ci-scope.test.mjs`.
 - Pasos por tamaño: `slice` marca cada fase `small` o `full`; una fase
   pequeña se salta `verify` y el probador es su prueba real.
 - Después de su propio merge, `ship` revisa producción (el deploy y los
