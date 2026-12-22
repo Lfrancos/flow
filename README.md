@@ -238,7 +238,8 @@ pasa de lo gratis del mes. Claude las corre solo cuando una revisión las
 necesita:
 
 - **Un preview por tanda de cambios**, nunca uno por cada ajuste
-  pequeño.
+  pequeño. En Vercel, `/prepare` deja puesto que se construya uno solo
+  cuando Claude lo pide para revisar algo o para mostrártelo.
 - **Los cambios a un PR listo se suben juntos**, una vez, porque cada
   subida vuelve a correr las revisiones.
 - **Nada se repite sobre código que ya pasó.** Si un PR ya pasó las

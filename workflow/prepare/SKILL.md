@@ -262,9 +262,28 @@ Pass `--full` only from a run that really ran every check: a project
 with its own wider docs-only rule leaves it out on its shortened runs.
 A red run on the base is a broken base: the session that merged fixes
 it before anything else merges (the `ship` skill, step 6).
-- Previews built only when asked for (Vercel: an ignore command that
-  builds a preview only for a commit marked as the adapter says), when
-  the owner agrees, since it changes how he sees work in progress.
+
+**Builds on Vercel only when needed**, by default in every project
+hosted there: without it, every push to every branch is a billed build
+that usually nobody opens. The script is flow's own,
+`.claude/skills/prepare/scripts/vercel-build.mjs` (its header has the
+rules): a preview builds only for a commit whose first line contains
+`[preview]`, production skips a docs-only change, and any doubt builds.
+Turn it on with one line in `vercel.json`, in the same pull request:
+
+```json
+"ignoreCommand": "node .claude/skills/prepare/scripts/vercel-build.mjs"
+```
+
+A project that already has its own `ignoreCommand` with these rules
+keeps it. If the site is built from files in the docs folders (a blog or
+a docs site), set `CI_DOCS_DIRS` first, as the header says. Then write
+the adapter's "Previews" line in its `[preview]` form, and tell the
+owner in plain words what changes for him: his preview links work the
+same, but a branch gets one only when there is something to check or
+look at. A branch follows the rule once it has the base's `vercel.json`.
+On another host, use its own way to skip a build with the same rules.
+
 Then fill the adapter's "Paid runs" line.
 
 **A production approval gate.** Claude writes the workflow, its checks

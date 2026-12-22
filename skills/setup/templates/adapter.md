@@ -196,6 +196,7 @@ both. `/prepare` walks the owner through any line that is missing.
   the build, runs the docs check alone for a docs-only change, and on a
   merge runs in full only when the code differs from what its PR passed
   (flow's `ci-scope.mjs`; the base's run is never dropped or made
-  nightly); previews build only when asked for:
+  nightly); previews build only when asked for (on Vercel, flow's
+  `vercel-build.mjs` as the `ignoreCommand` in `vercel.json`):
 - A production approval gate, if the product changes its database's
   structure (Claude starts it once the owner approves from his phone):
