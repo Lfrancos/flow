@@ -1,7 +1,7 @@
 name: Tests
 
-# flow's own tests. ci-scope.mjs decides what every project's CI runs, so a
-# mistake here would reach all of them with the next weekly update. This
+# flow's own tests. ci-scope.mjs decides what every project's CI runs and
+# vercel-build.mjs what its hosting builds, so a mistake here would reach all of them with the next weekly update. This
 # repository is public: these minutes are free.
 
 on:
@@ -25,4 +25,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/ci-scope.test.mjs
+      - run: node --test tests/ci-scope.test.mjs tests/vercel-build.test.mjs

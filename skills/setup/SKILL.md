@@ -87,7 +87,9 @@ with a command that prints the part before `=`).
 
 **Where it runs**
 - Hosting and deploys (config files for Vercel, Netlify, Fly, Docker,
-  cloud provider files), whether pushes build previews, and which branch
+  cloud provider files), whether every push builds a preview (on Vercel:
+  no `ignoreCommand` in `vercel.json`; that costs build minutes, so name
+  it as missing in the "Ready for /drive" line on paid runs), and which branch
   deploys to production. Settle what a merge into the base branch does
   (goes live for every user at once, or nothing until someone deploys)
   and how to tell the live site is healthy afterwards (a deployment
