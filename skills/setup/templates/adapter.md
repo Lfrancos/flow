@@ -79,6 +79,10 @@ not found in the code: check it. -->
 - **Tester:** <"the `tester` agent (`.claude/agents/tester.md`), after
   the review loop", or "none: verify runs again after a review fix">.
 - **Design rules:** <the file every visual change follows, or "none">.
+- **Shared pieces:** <where the list of the parts every screen reuses
+  lives (menus, pickers, dialogs, forms), and the check that stops a
+  second version if there is one; or "none yet: search the components
+  folder">. Look here before making a new one.
 - **Branch scan:** <the command `/resume` runs, or "the bundled
   script">.
 - **Deleting merged branches:** <how branches the base already has are

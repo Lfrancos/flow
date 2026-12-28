@@ -108,6 +108,13 @@ what must remain easy. Mark assumptions. If two jobs compete for the
 screen, ask which decision comes first and show the tradeoff. For a
 small fix a sentence and one observable check are enough.
 
+Look for what the app already has for each part of the change: a menu, a
+picker, a dialog, a form, a player. Start with the adapter's "Shared
+pieces" line, then search the code. Current State names the ones the
+change will use. Where one does not fit, the plan changes that piece for
+every screen that uses it. A second version beside it is a Decision in the
+plan, with the reason.
+
 For a new journey, navigation change, crowded screen or uncertain
 direction, use the comparison in `.claude/skills/ux-audit/SKILL.md` §5 if listed
 in `.claude/skills/.flow.json`. Compare two clickable rough paths with

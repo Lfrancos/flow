@@ -37,6 +37,11 @@ test at the seam it creates. When it needs a session of its own it becomes
 the first phase; when it is small it opens the phase that needs it, and
 that phase says so. Skip this when nothing earns it; say so.
 
+A piece the app already has that does not quite fit is the usual case:
+changing it so both screens can use it is the prefactor. "This screen gets
+its own" is never settled here in passing. It needs a Decision in the plan
+that says why the shared piece cannot be changed.
+
 ## 2. Draft the phases
 
 Each phase is a **vertical slice**:
