@@ -34,8 +34,12 @@ the diff command, the commit list and only its own sources:
   Brief: every place the diff breaks a written rule, citing the file and
   the rule; bugs the diff introduces (a concrete input and the wrong
   result); and the fixed question **"do the living docs and `AGENTS.md`
-  still describe the code after this diff?"** Judgement calls labelled as
-  such.
+  still describe the code after this diff?"** And for each component,
+  hook or helper the diff adds, the second fixed question: **"does the
+  project already have one that does this?"** Search by what it does, not
+  by its name, and cite the existing one. A second version with no
+  Decision in the plan is a Must-fix: use the shared piece, or change it
+  to fit. Judgement calls labelled as such.
 - **Spec.** The plan. Brief: criteria missing or partial; behaviour the
   plan did not ask for; anything that decides what the plan left to the
   owner; criteria that look implemented but wrong. Quote the plan line.

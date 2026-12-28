@@ -96,6 +96,22 @@ could change. Code is touched by the question when any of its options
 would change what that code does, when it shows, or what it checks.
 Touched code waits for the answer.
 
+**Look before you make.** Before writing a new component, hook or helper,
+search for one that already does the job: the adapter's "Shared pieces"
+line first, then the code by what the piece does (its words on screen, the
+store or data it uses), not only by the name you would give it. Then:
+
+- One fits: use it.
+- One almost fits: change the shared piece, so every screen that uses it
+  gets the change, and check those screens too. An option on it is better
+  than a copy of it.
+- None fits: make it where other screens can find it, and add it to the
+  list the adapter names if a second screen could need it.
+
+A second version of something that exists needs a Decision in the plan.
+Without one, do not build it. The Phase Log entry names each new piece
+with what you searched for, and each shared piece you changed.
+
 ## 3. Test first, one slice at a time
 
 The seams are the ones the plan names. Do not add a test at a seam the
